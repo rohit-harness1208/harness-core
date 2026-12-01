@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>sandbox proxy</title></head>
+<body>
+<script>
+// MCP Apps sandbox proxy (spec 2026-01-26, "Sandbox proxy"): served from an origin that
+// differs from the host's. It tells the host it is ready, receives the raw HTML in
+// ui/notifications/sandbox-resource-ready, loads it into an inner iframe (the CSP of THIS
+// document, sent as an HTTP header by the sandbox server from the declared domains, is
+// inherited by the srcdoc document) and forwards every other message both ways. It never
+// creates requests of its own.
+(function () {
+  var params = new URLSearchParams(location.search);
+  var hostOrigin = params.get("host");
+  var inner = null;
+  function toHost(m) { window.parent.postMessage(m, hostOrigin); }
+  function reserved(m) {
+    return m && typeof m.method === "string" && m.method.indexOf("ui/notifications/sandbox-") === 0;
+  }
+  window.addEventListener("message", function (event) {
+    var m = event.data;
+    if (event.source === window.parent) {
+      if (event.origin !== hostOrigin) return;
+      if (m && m.method === "ui/notifications/sandbox-resource-ready") {
+        var p = m.params || {};
+        inner = document.createElement("iframe");
+        inner.id = "view";
+        inner.setAttribute("sandbox", p.sandbox || "allow-scripts allow-same-origin");
+        if (p.allow) inner.setAttribute("allow", p.allow);
+        inner.style.cssText = "border:0;width:100%;height:100%;display:block";
+        inner.srcdoc = p.html;
+        document.body.appendChild(inner);
+        return;
+      }
+      if (reserved(m)) return;
+      if (inner) inner.contentWindow.postMessage(m, "*");
+    } else if (inner && event.source === inner.contentWindow) {
+      if (reserved(m)) return; // reserved for the proxy: a View may not send it
+      toHost(m);
+    }
+  });
+  document.documentElement.style.cssText = "height:100%;margin:0";
+  document.body.style.cssText = "height:100%;margin:0";
+  toHost({ jsonrpc: "2.0", method: "ui/notifications/sandbox-proxy-ready", params: {} });
+})();
+</script>
+</body></html>

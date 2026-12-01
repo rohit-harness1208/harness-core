@@ -1,0 +1,17 @@
+{
+  "name": "adaptive-standards-mcp-view",
+  "private": true,
+  "type": "module",
+  "description": "The official MCP Apps View runtime (dev only). Separate from ../node: it needs zod 4, the A2UI renderer needs zod 3.",
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/core": "2.4.0",
+    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "@modelcontextprotocol/server": "2.4.0",
+    "esbuild": "^0.25.5",
+    "playwright-core": "^1.55.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "zod": "4.2.1"
+  }
+}

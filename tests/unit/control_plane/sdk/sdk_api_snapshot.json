@@ -1,0 +1,1779 @@
+{
+ "api": {
+  "AccessService": {
+   "bases": [],
+   "init": "(role_scopes: 'RoleScopeRepository', scope_checks: 'RoleScopeRepository', tenant_settings: 'TenantSettingReader', *, attributes: 'UserAttributeSource | None' = None) -> 'None'",
+   "kind": "class",
+   "members": {
+    "can_access": "(self, auth: 'Session | Any', scope: 'str | dict[str, str]', role_name: 'str | None' = None) -> 'bool'",
+    "check_access": "(self, user: 'Any', path: 'str' = '') -> 'None'",
+    "check_scope": "(self, user: 'Any', scope_def: 'dict[str, str]', *, optional: 'bool' = False, status_code: 'int' = 403, error_message: 'str') -> 'None'",
+    "get_login_role_scopes": "(self, tenant_id: 'str', role: 'str') -> 'list[str]'",
+    "get_role_scopes": "(self, tenant_id: 'Any', role: 'str') -> 'list[str]'",
+    "require_allowlist_feature_enabled": "(self, flag_key: 'str', tenant: 'str', user: 'Any', *, label: 'str | None' = None) -> 'None'",
+    "require_feature_enabled": "(self, flag_key: 'str', tenant: 'str', user: 'Any', *, label: 'str | None' = None) -> 'None'"
+   }
+  },
+  "Actor": {
+   "bases": [],
+   "init": "(agent: 'str' = 'adaptive', run_id: 'Optional[str]' = None, worker_chain: 'tuple[str, ...]' = ()) -> None",
+   "kind": "class",
+   "members": {
+    "to_dict": "(self) -> 'dict[str, Any]'"
+   }
+  },
+  "AdaptiveConfig": {
+   "bases": [
+    "_Frozen"
+   ],
+   "init": "(*, enabled: bool = False, tool_store: Literal['memory', 'file', 'db'] = 'memory', tool_store_path: str | None = None, seed_catalog: str | None = None, design_system: control_plane.tenancy.domain.client_config.DesignSystemConfig = DesignSystemConfig(name='', tokens={}, components=(), rules=()), ui_modes: tuple[typing.Literal['html', 'react'], ...] = ('html',), approvals: control_plane.tenancy.domain.client_config.ApprovalsConfig = ApprovalsConfig(policy='ask', new_tools='person'), skills: control_plane.tenancy.domain.client_config.SkillsConfig = SkillsConfig(enabled=False, dir='skills', prefetch='load', retrieval='hybrid', prefetch_k=4), learner: bool = False, data_refs: bool = False, presenter: Literal['inline', 'sidecar'] = 'inline', status: Literal['off', 'llm'] = 'off', status_use_case: str = 'adaptive_status', presenter_start: Literal['agent', 'auto'] = 'agent', presenter_use_case: str = 'pre_call_agent', presenter_reasoning: Literal['none', 'minimal', 'low', 'medium', 'high'] = 'low', catalog: control_plane.tenancy.domain.client_config.CatalogConfig = CatalogConfig(enabled=False, k=25, describe=True, use_case='adaptive_learner', refresh_seconds=900)) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "AgentPrompt": {
+   "bases": [
+    "PromptBuilder"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "core_text": "(self, ctx: 'PromptContext') -> 'str'",
+    "finish": "(self, text: 'str', ctx: 'PromptContext') -> 'str'",
+    "load_skill": "(self, name: 'str', ctx: 'PromptContext') -> 'str'",
+    "matches": "(ctx: 'PromptContext') -> 'bool'",
+    "problems": "() -> 'Tuple[str, ...]'",
+    "render": "(self, ctx: 'PromptContext') -> 'RenderedPrompt'",
+    "skill_files": "(self, ctx: 'PromptContext') -> 'Dict[str, str]'"
+   }
+  },
+  "AgentRuntime": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "run": "(self, model: 'Any', tools: 'list', prompt: 'Any', context: 'Any') -> 'AsyncIterator[RuntimeItem]'"
+   }
+  },
+  "AlertSource": {
+   "bases": [
+    "HTTPHelper",
+    "ABC"
+   ],
+   "init": "(base_url: str, timeout: int = 30, max_retries: int = 3, retry_delay: float = 1.0)",
+   "kind": "class",
+   "members": {
+    "get_pending_alerts": "(self, page: 'int' = 1, limit: 'int' = 20, start_date: 'str | None' = None, end_date: 'str | None' = None) -> 'PollPageResult'"
+   }
+  },
+  "AppendOnlyError": {
+   "bases": [
+    "TypeError"
+   ],
+   "init": "(...)",
+   "kind": "class",
+   "members": {}
+  },
+  "Approval": {
+   "bases": [],
+   "init": "(approved: 'bool', approver: 'str' = '', reason: 'str' = '', pending: 'bool' = False) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "ApprovalRequest": {
+   "bases": [],
+   "init": "(scope: 'Scope', tool: 'str', version_hash: 'str', capabilities: 'tuple[str, ...]', approval_id: 'str' = '') -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "Approver": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "decide": "(self, request: 'ApprovalRequest') -> 'Approval'"
+   }
+  },
+  "AuthError": {
+   "bases": [
+    "Exception"
+   ],
+   "init": "(detail: 'str | None' = None) -> 'None'",
+   "kind": "class",
+   "members": {}
+  },
+  "BASE_APPLICATION_ROLES": {
+   "bases": [
+    "str",
+    "Enum"
+   ],
+   "init": "(*values)",
+   "kind": "class",
+   "members": {}
+  },
+  "BasePromptProvider": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "build_context": "(self, user_id: 'str', tenant_id: 'str', channel: 'Channel', *, summary: 'Optional[str]' = None, focus: 'Optional[Mapping[str, Any]]' = None, realtime_enabled: 'bool' = False, s2s_enabled: 'bool' = False) -> 'PromptContext'",
+    "build_post_call_context": "(self, user_id: 'str', tenant_id: 'str', *, user_role: 'Optional[str]' = None, selected_sub_ta: 'Optional[str]' = None, s2s_enabled: 'bool' = False, visit: 'Optional[VisitInputs]' = None) -> 'PromptContext'",
+    "get_assist_prompt": "(self, tam_user_id: 'str', tenant_id: 'str', summary_until_last_run: 'Optional[str]' = None, pre_selected_context: 'Optional[Mapping[str, Any]]' = None, realtime_enabled: 'bool' = False, s2s_enabled: 'bool' = False) -> 'str'",
+    "get_post_call_appendix": "(self, tam_user_id: 'str', tenant_id: 'str', user_role: 'Optional[str]' = None, selected_sub_ta: 'Optional[str]' = None, s2s_enabled: 'bool' = False, crm_call_context: 'Optional[Mapping[str, Any]]' = None, pre_selected_context: 'Optional[Mapping[str, Any]]' = None, eager_resolutions: 'Optional[Sequence[Mapping[str, Any]]]' = None, pick_resolved: 'bool' = False) -> 'str'",
+    "get_post_call_prompt": "(self, tam_user_id: 'str', tenant_id: 'str', user_role: 'Optional[str]' = None, selected_sub_ta: 'Optional[str]' = None, s2s_enabled: 'bool' = False, crm_call_context: 'Optional[Mapping[str, Any]]' = None, pre_selected_context: 'Optional[Mapping[str, Any]]' = None, eager_resolutions: 'Optional[Sequence[Mapping[str, Any]]]' = None, pick_resolved: 'bool' = False) -> 'Tuple[str, str]'",
+    "get_run_category_prompt": "(self, kind: 'str', categories_with_desc: 'str', content: 'str') -> 'str'",
+    "get_session_extract_prompt": "(self, persona: 'Optional[str]' = None, sub_tas: 'Optional[Sequence[str]]' = None) -> 'Tuple[str, Dict[Tuple[str, ...], str]]'",
+    "get_system_prompt": "(self, provider_user_id: 'str', tenant_id: 'str', source: 'Optional[str]' = None, pre_selected_context: 'Optional[Mapping[str, Any]]' = None) -> 'str'",
+    "load_skill": "(self, name: 'str', ctx: 'PromptContext') -> 'str'",
+    "pick_prompt": "(self, kind: 'str', ctx: 'PromptContext')",
+    "post_call_appendix": "(self, ctx: 'PromptContext') -> 'str'",
+    "problems": "(self) -> 'Tuple[str, ...]'",
+    "render": "(self, kind: 'str', ctx: 'PromptContext') -> 'RenderedPrompt'",
+    "skill_files": "(self, ctx: 'PromptContext') -> 'Dict[str, str]'"
+   }
+  },
+  "BaseTool": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "as_langchain": "(self) -> 'Any'",
+    "needs_for": "(self, channel: 'str') -> 'Mapping[str, str]'",
+    "run": "(self, args: 'dict[str, Any]', config: 'Any' = None) -> 'Any'",
+    "voice_arguments": "(self, arguments: 'dict[str, Any]', metadata: 'dict[str, Any]') -> 'dict[str, Any]'"
+   }
+  },
+  "BuiltinRef": {
+   "bases": [],
+   "init": "(name: 'str') -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "CallLogEntry": {
+   "bases": [],
+   "init": "(tenant: str, provider: str, direction: str = 'outbound', session_id: str | None = None, external_call_id: str | None = None, provider_user_id: str | None = None, status: str | None = None, call_datetime: str | None = None, crm_metadata: dict = <factory>, composite: dict | None = None, payload: dict | None = None, frontend_request: dict | None = None) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "CatalogEntity": {
+   "bases": [],
+   "init": "(source: 'str', name: 'str', description: 'str' = '', fields: 'Sequence[Field]' = (), relations: 'Sequence[Relation]' = (), usage: 'float' = 0.0, tags: 'Sequence[str]' = (), rows: 'Optional[int]' = None, kind: 'str' = 'table', purpose: 'str' = '', questions: 'Sequence[str]' = ()) -> None",
+   "kind": "class",
+   "members": {
+    "content_hash": "property",
+    "id": "property",
+    "text": "(self) -> 'str'"
+   }
+  },
+  "CatalogField": {
+   "bases": [],
+   "init": "(name: 'str', type: 'str' = '', meaning: 'str' = '', category: 'str' = 'text', values: 'Sequence[str]' = (), range: 'str' = '') -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "CatalogRelation": {
+   "bases": [],
+   "init": "(field: 'str', target: 'str', target_field: 'str' = '', how: 'str' = 'declared') -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "CatalogSource": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "entities": "(self, *, allowed: 'Optional[set[str]]' = None) -> 'Sequence[Entity]'"
+   }
+  },
+  "CatalogSourceProvider": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "sources": "(self, tenant_id: 'str') -> 'Sequence[CatalogSource]'",
+    "visible": "(self, context: 'object') -> 'Optional[set[str]]'"
+   }
+  },
+  "Channel": {
+   "bases": [
+    "str",
+    "Enum"
+   ],
+   "init": "(*values)",
+   "kind": "class",
+   "members": {}
+  },
+  "ClientConfig": {
+   "bases": [
+    "_Frozen"
+   ],
+   "init": "(*, name: str, sdk: str | None = None, data_tenant: str = None, aliases: tuple[str, ...] = (), connectors: control_plane.tenancy.domain.client_config.Connectors = Connectors(identity='cognito', crm='crm', voice='vapi', llm='openai', llm_use_cases={}), mobile_deep_link: Literal['custom_scheme', 'universal_link'] = 'custom_scheme', identity_username_domain: str | None = None, crm_v1_requires_hcp_site_corp: bool = False, persona_prompts: dict[str, tuple[str, ...]] = {}, login: control_plane.tenancy.domain.client_config.Login = Login(domains=()), llm_models: dict[str, typing.Any] = {}, agent_runtime: str = 'langgraph_agent', sandbox: str = 'executor', builtin_tools: tuple[str, ...] = (), voice_plugins: tuple[str, ...] = (), voice_reasoning: Optional[Literal['none', 'minimal', 'low', 'medium', 'high']] = None, adaptive: control_plane.tenancy.domain.client_config.AdaptiveConfig = AdaptiveConfig(enabled=False, tool_store='memory', tool_store_path=None, seed_catalog=None, design_system=DesignSystemConfig(name='', tokens={}, components=(), rules=()), ui_modes=('html',), approvals=ApprovalsConfig(policy='ask', new_tools='person'), skills=SkillsConfig(enabled=False, dir='skills', prefetch='load', retrieval='hybrid', prefetch_k=4), learner=False, data_refs=False, presenter='inline', status='off', status_use_case='adaptive_status', presenter_start='agent', presenter_use_case='pre_call_agent', presenter_reasoning='low', catalog=CatalogConfig(enabled=False, k=25, describe=True, use_case='adaptive_learner', refresh_seconds=900)), prompts: control_plane.tenancy.domain.client_config.PromptsConfig = PromptsConfig(base=None), users: control_plane.tenancy.domain.client_config.UsersConfig = UsersConfig(allow=()), jobs: tuple[str, ...] = ()) -> None",
+   "kind": "class",
+   "members": {
+    "adaptive_enabled": "property",
+    "alias_map": "(self) -> 'dict[str, str]'",
+    "llm_vendor": "(self, use_case: 'str') -> 'str'",
+    "model_overrides": "(self) -> 'dict[str, LlmConfig]'"
+   }
+  },
+  "Clock": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "monotonic_ms": "(self) -> 'int'",
+    "now_ms": "(self) -> 'int'"
+   }
+  },
+  "CodeExecution": {
+   "bases": [
+    "BaseModel"
+   ],
+   "init": "(*, code: str, summary: str, one_line_summary: str, execution_result: str, code_steps: List[str]) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "CodeScope": {
+   "bases": [],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "error_hint": "(self, shown_code: str, output: str) -> Optional[str]",
+    "prepare": "(self, code: str, provider_user_id: Optional[str]) -> control_plane.agent.tools.builtin.python_executor.PreparedCode"
+   }
+  },
+  "CompositeResult": {
+   "bases": [],
+   "init": "(succeeded: 'tuple[dict, ...]' = (), failed: 'tuple[dict, ...]' = ()) -> None",
+   "kind": "class",
+   "members": {
+    "all_succeeded": "property",
+    "total": "property"
+   }
+  },
+  "ConfigUserDirectory": {
+   "bases": [
+    "UserDirectory"
+   ],
+   "init": "(tenant: 'str', users: 'UsersConfig') -> 'None'",
+   "kind": "class",
+   "members": {
+    "get_all_user_data": "(self) -> 'Dict[str, Dict]'",
+    "get_all_user_data_async": "(self) -> Dict[str, Dict]",
+    "get_user_data": "(self, tenant_id: 'str', user_id: 'str') -> 'Optional[Dict]'",
+    "is_user": "(self, provider_user_id: 'str') -> 'bool'",
+    "is_valid_user": "(self, provider_user_id: 'str', persona: 'str | None' = None) -> 'bool'",
+    "load": "(self) -> 'None'",
+    "load_user_directory": "(self, persona: str | None = None) -> int",
+    "refresh_cache": "(self) -> 'int'",
+    "selected_user_persona": "(self, tenant_id: 'str', provider_user_id: 'str', default_persona: 'str') -> 'Optional[str]'",
+    "user_exists": "(self, tenant_id: 'str', user_id: 'str') -> 'bool'"
+   }
+  },
+  "ConversationLogRating": {
+   "bases": [
+    "BaseModel"
+   ],
+   "init": "(*, facts_quantifiable: bool, customer_cues: bool, strategy: bool, actionability: bool, score: int, insight_level: str, feedback: str) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "Conversations": {
+   "bases": [],
+   "init": "(preferences: 'UserPreferencesService | None' = None) -> 'None'",
+   "kind": "class",
+   "members": {
+    "add_feedback": "(self, feedback_request: 'FeedbackRequest', user_id: 'str') -> 'Feedback'",
+    "count_runs": "(self, session_id: 'str') -> 'int'",
+    "crm_v1_requires_hcp_site_corp": "(self, tenant: 'Optional[str]' = None) -> 'bool'",
+    "delete_session": "(self, session_id: 'str', user_id: 'str') -> 'dict'",
+    "document_download_link": "(self, session_id: 'str', document_path: 'str') -> 'Optional[str]'",
+    "get_preferences": "(self, user_id: 'str') -> 'Optional[dict[str, Any]]'",
+    "get_run": "(self, session_id: 'str', run_id: 'str') -> 'dict | None'",
+    "get_run_status": "(self, session_id: 'str', user_id: 'str', run_id: 'str')",
+    "get_session": "(self, session_id: 'str', user: 'User') -> 'WorkflowResponse'",
+    "get_session_extract": "(self, session_id: 'str') -> 'dict | None'",
+    "get_session_metadata": "(self, session_id: 'str', user: 'User') -> 'dict'",
+    "get_session_row": "(self, session_id: 'str') -> 'dict | None'",
+    "get_session_row_sync": "(self, session_id: 'str') -> 'dict | None'",
+    "list_all_feedbacks": "(self, *args: 'Any', **kwargs: 'Any') -> 'list'",
+    "list_all_runs": "(self, *args: 'Any', **kwargs: 'Any') -> 'list'",
+    "list_all_sessions": "(self, *args: 'Any', **kwargs: 'Any') -> 'list'",
+    "list_feedback": "(self, session_id: 'str', user_id: 'str') -> 'list[Feedback]'",
+    "list_feedbacks_created_in_range": "(self, *args: 'Any', **kwargs: 'Any') -> 'list'",
+    "list_post_call_sessions": "(self, user_id: 'str', extra_user_id: 'str | None' = None, extra_user_provider_filter: 'str | None' = None, target_provider_filter: 'str | None' = None) -> 'PostCallSessionListResponse'",
+    "list_runs": "(self, session_id: 'str') -> 'list'",
+    "list_runs_created_in_range": "(self, *args: 'Any', **kwargs: 'Any') -> 'list'",
+    "list_sessions": "(self, user_id: 'str', tenant_id: 'Optional[str]' = None) -> 'SessionListResponse'",
+    "list_sessions_created_in_range": "(self, *args: 'Any', **kwargs: 'Any') -> 'list'",
+    "list_sessions_v2": "(self, user_id: 'str', tenant_id: 'Optional[str]' = None, page: 'int' = 1, page_size: 'int' = 20) -> 'SessionListResponseV2'",
+    "owns_session": "(self, session_id: 'str', user_id: 'str') -> 'bool'",
+    "save_voice_call_run": "(self, *args: 'Any', **kwargs: 'Any') -> 'None'",
+    "search_sessions": "(self, **kwargs: 'Any') -> 'dict[str, Any]'",
+    "set_pin": "(self, session_id: 'str', user_id: 'str', pinned: 'bool') -> 'bool'",
+    "set_submission_status": "(self, session_id: 'str', status: 'str') -> 'bool'",
+    "store_call_id": "(self, session_id: 'str', user_id: 'str', call_id: 'str') -> 'bool'",
+    "update_integration_status": "(self, session_id: 'str', user_id: 'str', integration_type: 'str', new_status: 'str', user_email: 'Optional[str]' = None) -> 'dict'",
+    "update_notification_preferences": "(self, user_id: 'str', device_token: 'str', push_notification_enabled: 'bool', tenant_id: 'str' = '') -> 'dict[str, Any]'",
+    "update_session": "(self, session_id: 'str', **fields: 'Any') -> 'bool'",
+    "update_session_fields": "(self, session_id: 'str', user_id: 'str', fields: 'dict', user_email: 'Optional[str]' = None) -> 'dict'",
+    "update_session_sync": "(self, session_id: 'str', **fields: 'Any') -> 'bool'",
+    "update_summary": "(self, session_id: 'str', user_id: 'str', conversation_summary: 'str', hcp: 'Optional[List[str]]' = None, account: 'Optional[List[str]]' = None) -> 'dict'",
+    "upsert_run": "(self, item: 'dict') -> 'bool'",
+    "upsert_session": "(self, item: 'dict') -> 'bool'",
+    "upsert_session_extract": "(self, session_id: 'str', payload: 'dict[str, Any]', user_id: 'str | None' = None, provider_user_id: 'str | None' = None, tenant_id: 'str | None' = None) -> 'str | None'"
+   }
+  },
+  "CrmConnector": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "get_record": "(self, object_type: 'str', record_id: 'str') -> 'dict'",
+    "picklist_values": "(self, object_type: 'str', record_type_id: 'str', field: 'str') -> 'Picklist'",
+    "query": "(self, query: 'str') -> 'list[dict]'",
+    "submit_composite": "(self, composite: 'dict') -> 'CompositeResult'"
+   }
+  },
+  "CrmV2Pack": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "account_levels": "(self) -> Any",
+    "calendar": "(self) -> Any",
+    "hooks": "(self) -> Any",
+    "hydrate": "(self) -> Any",
+    "planned_call_reads": "(self) -> Any",
+    "prefill": "(self) -> Any",
+    "providers": "(self) -> list[typing.Any]",
+    "reads": "(self) -> Any",
+    "rep_option_subtitle": "(self) -> str",
+    "terminology": "(self) -> Any"
+   }
+  },
+  "DesignSystem": {
+   "bases": [],
+   "init": "(tokens: 'tuple[tuple[str, str], ...]' = (), components: 'tuple[str, ...]' = (), name: 'str' = '', rules: 'tuple[str, ...]' = (), component_props: 'tuple[tuple[str, tuple[str, ...]], ...]' = (), catalog: 'Optional[Catalog]' = None, ui_modes: 'Optional[tuple[str, ...]]' = None) -> None",
+   "kind": "class",
+   "members": {
+    "describe": "(self) -> 'str'",
+    "empty": "property",
+    "from_metadata": "(metadata: 'Any') -> 'DesignSystem'",
+    "has_catalog": "property",
+    "token_names": "property"
+   }
+  },
+  "DesignSystemConfig": {
+   "bases": [
+    "_Frozen"
+   ],
+   "init": "(*, name: str = '', tokens: dict[str, str] = {}, components: tuple[str, ...] = (), rules: tuple[str, ...] = ()) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "DiscussedProduct": {
+   "bases": [],
+   "init": "(product_id: str, product_description: str, parent_product_id: str | None = None) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "Envelope": {
+   "bases": [],
+   "init": "(seq: 'int', id: 'str', ts_ms: 'int', run_id: 'Optional[str]', tenant: 'str', principal: 'Optional[str]', actor_json: 'str', type: 'str', body_json: 'str', prev_hash: 'str', hash: 'str', v: 'int' = 1, key_id: 'str' = '', mac: 'str' = '') -> None",
+   "kind": "class",
+   "members": {
+    "body": "property",
+    "from_dict": "(data: 'Mapping[str, Any]') -> 'Envelope'",
+    "to_dict": "(self) -> 'dict[str, Any]'"
+   }
+  },
+  "EventBody": {
+   "bases": [],
+   "init": "() -> None",
+   "kind": "class",
+   "members": {
+    "to_body": "(self) -> 'dict[str, Any]'"
+   }
+  },
+  "EventBus": {
+   "bases": [],
+   "init": "(queue_transport: 'Transport | None' = None)",
+   "kind": "class",
+   "members": {
+    "decode": "(self, queue: 'str', body: 'str | dict[str, Any]') -> 'Event | None'",
+    "deliver": "(self, event: 'Event') -> 'None'",
+    "handlers": "(self, event_type: 'type[Event]') -> 'list[Handler[Any]]'",
+    "publish": "(self, event: 'Event') -> 'None'",
+    "subscribe": "(self, event_type: 'type[E]', handler: 'Handler[E]') -> 'None'"
+   }
+  },
+  "ExtensionRegistry": {
+   "bases": [],
+   "init": "() -> 'None'",
+   "kind": "class",
+   "members": {
+    "get": "(self, point: 'type[T]', default: 'Any' = <object object>) -> 'Any'",
+    "points": "(self) -> 'dict[type, Callable[[], object]]'",
+    "register": "(self, point: 'type[T]', factory: 'Callable[[], T]') -> 'None'"
+   }
+  },
+  "FeatureExtractionFiles": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "invalidate_cache": "(self, use_case: Optional[str] = None) -> None",
+    "routing_config": "(self) -> Dict[str, Any]",
+    "s3_location": "(self, use_case: str) -> Tuple[str, str]",
+    "spec_model": "(self) -> Any"
+   }
+  },
+  "FeatureExtractionRepository": {
+   "bases": [],
+   "init": "(session: 'Session | AsyncSession') -> 'None'",
+   "kind": "class",
+   "members": {
+    "compute_voice_call_duration": "(self, session_id: 'str', run_id: 'Optional[str]' = None) -> 'Optional[float]'",
+    "exists_for_session": "(self, session_id: 'str') -> 'bool'",
+    "get_joined_for_tenant_async": "(self, tenant_name: 'str', start_dt: 'datetime', end_dt: 'datetime') -> 'Sequence[Any]'",
+    "get_latest_for_session": "(self, session_id: 'str') -> 'Optional[Dict[str, Any]]'",
+    "resolve_rep_provider_user_id_for_session": "(self, session_id: 'str', tenant_name: 'str') -> 'Optional[str]'",
+    "resolve_run_id": "(self, session_id: 'str') -> 'Optional[str]'",
+    "resolve_wwid": "(self, user_email: 'str') -> 'Optional[str]'",
+    "upsert": "(self, session_id: 'str', record: 'Dict[str, Any]') -> 'None'"
+   }
+  },
+  "FileSeedCatalog": {
+   "bases": [
+    "SeedCatalog"
+   ],
+   "init": "(path: 'Path') -> 'None'",
+   "kind": "class",
+   "members": {
+    "tools": "(self, tenant_id: 'str') -> 'Sequence[Mapping[str, Any]]'"
+   }
+  },
+  "Fill": {
+   "bases": [
+    "Part"
+   ],
+   "init": "(path: 'Path', gaps: 'Optional[Mapping[str, Section]]' = None)",
+   "kind": "class",
+   "members": {
+    "problems": "(self) -> 'Tuple[str, ...]'",
+    "render": "(self, ctx: 'PromptContext') -> 'str'"
+   }
+  },
+  "FirstOf": {
+   "bases": [
+    "Section"
+   ],
+   "init": "(*options: 'Section')",
+   "kind": "class",
+   "members": {
+    "problems": "(self) -> 'Tuple[str, ...]'",
+    "render": "(self, ctx: 'PromptContext') -> 'str'"
+   }
+  },
+  "Flags": {
+   "bases": [
+    "_Frozen"
+   ],
+   "init": "(*, dep: bool = False, call_plan: bool = False) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "FormAction": {
+   "bases": [],
+   "init": "(id: str, trigger: str, operation: str, on: str | None = None, inputs: dict = <factory>, apply: dict = <factory>) -> None",
+   "kind": "class",
+   "members": {
+    "to_dict": "(self) -> dict"
+   }
+  },
+  "FormDefinition": {
+   "bases": [],
+   "init": "(form_id: str, sections: tuple[control_plane.features.call_logging.domain.forms.Section, ...] = (), fields: tuple[control_plane.features.call_logging.domain.forms.Field, ...] = (), actions: tuple[control_plane.features.call_logging.domain.forms.Action, ...] = (), values: dict = <factory>, submit: dict = <factory>, schema_version: str = '1') -> None",
+   "kind": "class",
+   "members": {
+    "to_dict": "(self) -> dict"
+   }
+  },
+  "FormField": {
+   "bases": [],
+   "init": "(id: str, type: str, label: str | None = None, section: str | None = None, order: int | None = None, required: bool = False, readonly: bool = False, default: Any = None, options: tuple[dict, ...] = (), options_source: str | None = None, dependent_options: dict | None = None, visible_when: dict | None = None, enabled_when: dict | None = None, required_when: dict | None = None, validators: tuple[dict, ...] = (), max_length: int | None = None, reorderable: bool = False, first_is_primary: bool = False, primary_locked: bool = False, searchable: bool = False, min_chars: int | None = None, full_width: bool = False, entity: str | None = None, help: str | None = None, placeholder: str | None = None, item_fields: tuple[str, ...] = (), source: str | None = None, empty_text: str | None = None, item_field_options: dict[str, tuple[dict, ...]] = <factory>, sources: tuple[str, ...] = (), editable: bool = False) -> None",
+   "kind": "class",
+   "members": {
+    "to_dict": "(self) -> dict"
+   }
+  },
+  "FormSection": {
+   "bases": [],
+   "init": "(id: str, title: str, order: int | None = None, repeatable: bool = False, min: int | None = None, max: int | None = None) -> None",
+   "kind": "class",
+   "members": {
+    "to_dict": "(self) -> dict"
+   }
+  },
+  "GeoPoint": {
+   "bases": [
+    "_Frozen"
+   ],
+   "init": "(*, latitude: float, longitude: float) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "GoogleRoutingService": {
+   "bases": [],
+   "init": "(api_key: 'Optional[str]' = None, *, timeout_ms: 'int' = 10000, geocode_timeout_ms: 'Optional[int]' = None, matrix_timeout_ms: 'Optional[int]' = None) -> 'None'",
+   "kind": "class",
+   "members": {
+    "geocode": "(self, query: 'str') -> 'Optional[Coord]'",
+    "optimize_route": "(self, origin: 'Coord', stops: 'list[Stop]', destination: 'Optional[Coord]' = None) -> 'OptimizedRoute'",
+    "route_matrix": "(self, origin: 'Coord', destinations: 'list[Coord]', traffic_aware: 'bool' = True) -> 'list[Leg]'"
+   }
+  },
+  "HYDRATOR_OWNED_KEYS": {
+   "kind": "value",
+   "type": "str"
+  },
+  "HcpDetail": {
+   "bases": [
+    "_Frozen"
+   ],
+   "init": "(*, type: Literal['hcp_detail'] = 'hcp_detail', pin_id: str, provider_id: str, name: str, primary_specialty: Optional[str] = None, affiliated_account: Optional[str] = None, flags: control_plane.features.field_insights.domain.smart_routing.Flags = <factory>, latitude: Optional[float] = None, longitude: Optional[float] = None, nav_url: Optional[str] = None, directive: Optional[control_plane.features.field_insights.domain.smart_routing.MapDirective] = None) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "HcpDirectorySource": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "attach_last_interaction_dates": "(self, rows: List[dict], latest_dates: Dict[str, Any]) -> None",
+    "get_all_hcps": "(self, user_id: str, page: int, limit: int, search: Optional[str], specialty: Optional[str], sort_by: str, sort_order: str, persona: str, territory_scope: str) -> Dict[str, Any]",
+    "get_all_sites": "(self, user_id: str, page: int, limit: int, search: Optional[str], sort_by: str, sort_order: str, persona: str, territory_scope: str) -> Dict[str, Any]",
+    "get_hcp_detail": "(self, user_id: str, hcp_mdm_id: int, persona: str, territory_scope: str) -> Optional[dict]",
+    "get_hcp_publication_summary": "(self, user_id: str, hcp_mdm_id: int, persona: str, territory_scope: str) -> Optional[dict]",
+    "get_hcp_crm_focus_areas": "(self, user_id: str, hcp_mdm_id: int, persona: str, territory_scope: str) -> List[dict]",
+    "get_hcp_crm_medical_events": "(self, user_id: str, hcp_mdm_id: int, persona: str, territory_scope: str) -> List[dict]",
+    "get_latest_interaction_dates": "(self) -> Dict[str, Any]",
+    "get_list_filters": "(self) -> List[dict]",
+    "get_list_tabs": "(self) -> List[dict]",
+    "get_metric_config": "(self, entity_type: str) -> List[dict]",
+    "get_narrative_card_metrics": "(self, entity_type: str, detail: Dict[str, Any]) -> List[dict]",
+    "get_section_config": "(self, entity_type: str) -> List[dict]",
+    "get_site_detail": "(self, user_id: str, site_mdm_id: int, persona: str, territory_scope: str) -> Optional[dict]",
+    "get_site_dynamic_metrics": "(self, site_mdm_id: int, tenant_uuid: Any) -> List[dict]",
+    "get_site_publication_summary": "(self, user_id: str, site_mdm_id: int, persona: str, territory_scope: str) -> Optional[dict]",
+    "get_site_related_accounts": "(self, site_mdm_id: int, tenant_uuid: Any) -> Dict[str, List[dict]]",
+    "get_specialties": "(self, user_id: str, persona: str, territory_scope: str) -> List[str]",
+    "has_interaction_history": "(self, user_id: str, hcp_mdm_id: int, persona: str, territory_scope: str, latest_dates: Dict[str, Any]) -> bool",
+    "list_hcps_at_site": "(self, site_mdm_id: int, user_id: str, persona: str) -> List[dict]",
+    "merge_structured_interaction_dates": "(self, latest_dates: Dict[str, Any], *, user_id: str, persona: str, rows: List[dict], territory_scope: str) -> None",
+    "resolve_card_scope": "(self, provider_user_id: str) -> Optional[str]",
+    "resolve_persona": "(self, provider_user_id: str) -> str",
+    "search_alignments": "(self, user_id: str, entity_type: str, page: int, limit: int, search: Optional[str]) -> Dict[str, Any]",
+    "search_hco_hierarchy": "(self, user_id: str, page: int, limit: int, search: str) -> Dict[str, Any]"
+   }
+  },
+  "IdGen": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "new_id": "(self) -> 'str'"
+   }
+  },
+  "IdentityConnector": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "exchange_code": "(self, code: 'str', redirect_uri: 'str') -> 'Tokens'",
+    "get_user": "(self, access_token: 'str') -> 'IdentityUser'",
+    "refresh_tokens": "(self, refresh_token: 'str') -> 'Tokens'"
+   }
+  },
+  "IdentityUser": {
+   "bases": [],
+   "init": "(sub: 'str', email: 'str', email_verified: 'bool' = False, groups: 'str | None' = None, provider_user_id: 'str | None' = None, role: 'str | None' = None, tenant_id: 'str | None' = None, app_access_status: 'str | None' = None, object_id: 'str | None' = None) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "Itinerary": {
+   "bases": [
+    "_Frozen"
+   ],
+   "init": "(*, type: Literal['itinerary'] = 'itinerary', totals: control_plane.features.field_insights.domain.smart_routing.ItineraryTotals, ordering: Optional[str] = None, routing_degraded: bool = False, stops: list[control_plane.features.field_insights.domain.smart_routing.ItineraryStop] = <factory>, route_geometry: Optional[control_plane.features.field_insights.domain.smart_routing.RouteGeometry] = None, directions_url: Optional[str] = None, directive: Optional[control_plane.features.field_insights.domain.smart_routing.MapDirective] = None) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "Label": {
+   "bases": [
+    "_Frozen"
+   ],
+   "init": "(*, primary: str, secondary: Optional[str] = None) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "LangChainTool": {
+   "bases": [
+    "BaseTool"
+   ],
+   "init": "(tool: 'Any', *, needs: 'Optional[Mapping[str, str]]' = None, voice_needs: 'Optional[Mapping[str, str]]' = None, requires: 'Optional[Mapping[str, str]]' = None, document_source: 'bool' = False, voice_arguments: 'Optional[VoiceArguments]' = None, spec: 'Optional[ToolSpec]' = None) -> 'None'",
+   "kind": "class",
+   "members": {
+    "as_langchain": "(self) -> 'Any'",
+    "description": "property",
+    "needs_for": "(self, channel: 'str') -> 'Mapping[str, str]'",
+    "run": "(self, args: 'dict[str, Any]', config: 'Any' = None) -> 'Any'",
+    "voice_arguments": "(self, arguments: 'dict[str, Any]', metadata: 'dict[str, Any]') -> 'dict[str, Any]'"
+   }
+  },
+  "Layout": {
+   "bases": [],
+   "init": "(path: 'Path', text: 'str')",
+   "kind": "class",
+   "members": {
+    "fill": "(self, values: 'Mapping[str, str]') -> 'str'",
+    "read": "(path: 'Path') -> \"'Layout'\""
+   }
+  },
+  "Live": {
+   "bases": [
+    "Section"
+   ],
+   "init": "(value: 'Callable[[PromptContext], object]')",
+   "kind": "class",
+   "members": {
+    "problems": "(self) -> 'Tuple[str, ...]'",
+    "render": "(self, ctx: 'PromptContext') -> 'str'"
+   }
+  },
+  "LiveAlertPage": {
+   "bases": [
+    "BaseModel"
+   ],
+   "init": "(*, raw_records: List[Dict[str, Any]], current_page: int, total_pages: int, max_source_created_at: Optional[datetime.datetime] = None) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "LiveAlertSource": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "normalize": "(self, raw_record: dict) -> control_plane.features.field_insights.domain.alert_poll_models.NormalizedAlert",
+    "poll_page": "(self, since, page: int, limit: int) -> control_plane.features.field_insights.domain.alert_poll_models.PollPageResult"
+   }
+  },
+  "LlmConfig": {
+   "bases": [],
+   "init": "(model: 'str', params: 'dict[str, Any]' = <factory>, fallback: 'LlmConfig | None' = None) -> None",
+   "kind": "class",
+   "members": {
+    "copy": "(self) -> 'LlmConfig'",
+    "params_for": "(self, model: 'str') -> 'dict[str, Any]'",
+    "responses_params": "(self) -> 'dict[str, Any]'"
+   }
+  },
+  "LlmConnector": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "async_client": "(self, **kwargs: 'Any') -> 'Any'",
+    "chat_model": "(self, model: 'str', **params: 'Any') -> 'Any'",
+    "client": "(self, **kwargs: 'Any') -> 'Any'",
+    "from_settings": "(settings: 'LlmSettings') -> 'LlmConnector'",
+    "responses_backup_model": "(self) -> 'str | None'",
+    "responses_chat_model": "(self, model: 'str', **params: 'Any') -> 'Any'"
+   }
+  },
+  "LlmGateway": {
+   "bases": [],
+   "init": "(connector: 'LlmConnector | None', *, public: 'LlmConnector', overrides: 'Mapping[str, LlmConfig] | None' = None, vendor: 'str | None' = None, use_case_connectors: 'Mapping[str, LlmConnector | None] | None' = None, settings: 'Settings | None' = None) -> 'None'",
+   "kind": "class",
+   "members": {
+    "acreate": "(self, use_case: 'str', prompt: 'RenderedPrompt', *, api: 'str' = 'chat', role: 'str' = 'user', parts_before: 'Sequence[dict[str, Any]]' = (), parts_after: 'Sequence[dict[str, Any]]' = (), messages_before: 'Sequence[dict[str, Any]]' = (), client_options: 'Mapping[str, Any] | None' = None, **request: 'Any') -> 'Any'",
+    "agent_model": "(self, use_case: 'str', prompt: 'RenderedPrompt', *, responses_spelling: 'bool' = False, **extra: 'Any') -> 'PromptedModel'",
+    "aparse": "(self, use_case: 'str', prompt: 'RenderedPrompt', schema: 'type', *, api: 'str' = 'chat', role: 'str' = 'user', parts_before: 'Sequence[dict[str, Any]]' = (), parts_after: 'Sequence[dict[str, Any]]' = (), messages_before: 'Sequence[dict[str, Any]]' = (), client_options: 'Mapping[str, Any] | None' = None, **request: 'Any') -> 'Any'",
+    "chat_model": "(self, use_case: 'str', prompt: 'RenderedPrompt', *, responses_spelling: 'bool' = False, **extra: 'Any') -> 'PromptedModel'",
+    "config": "(self, use_case: 'str') -> 'LlmConfig'",
+    "connector_for": "(self, use_case: 'str') -> 'LlmConnector | None'",
+    "create": "(self, use_case: 'str', prompt: 'RenderedPrompt', *, api: 'str' = 'chat', role: 'str' = 'user', parts_before: 'Sequence[dict[str, Any]]' = (), parts_after: 'Sequence[dict[str, Any]]' = (), messages_before: 'Sequence[dict[str, Any]]' = (), client_options: 'Mapping[str, Any] | None' = None, **request: 'Any') -> 'Any'",
+    "embed": "(self, model: 'str', text: 'str') -> 'list[float]'",
+    "for_client": "(client: 'ClientConfig', settings: 'Settings | None' = None) -> 'LlmGateway'",
+    "from_settings": "(vendor: 'str', overrides: 'Mapping[str, LlmConfig] | None' = None, settings: 'Settings | None' = None, use_case_vendors: 'Mapping[str, str] | None' = None) -> 'LlmGateway'",
+    "parse": "(self, use_case: 'str', prompt: 'RenderedPrompt', schema: 'type', *, api: 'str' = 'chat', role: 'str' = 'user', parts_before: 'Sequence[dict[str, Any]]' = (), parts_after: 'Sequence[dict[str, Any]]' = (), messages_before: 'Sequence[dict[str, Any]]' = (), client_options: 'Mapping[str, Any] | None' = None, **request: 'Any') -> 'Any'",
+    "route": "(self, use_case: 'str') -> 'Route'",
+    "trace": "(self, prompt: 'RenderedPrompt', config: 'dict | None' = None, **kwargs: 'Any') -> 'dict'"
+   }
+  },
+  "LlmNotConfigured": {
+   "bases": [
+    "RuntimeError"
+   ],
+   "init": "(...)",
+   "kind": "class",
+   "members": {}
+  },
+  "MapCard": {
+   "kind": "function",
+   "signature": "(*args, **kwargs)"
+  },
+  "MapDirective": {
+   "bases": [
+    "_Frozen"
+   ],
+   "init": "(*, action: Literal['focus', 'highlight', 'draw_route', 'open_detail'], pin_ids: list[str] = <factory>, center: Optional[control_plane.features.field_insights.domain.smart_routing.GeoPoint] = None, zoom: Optional[int] = None) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "MarkdownPromptProvider": {
+   "bases": [
+    "BasePromptProvider"
+   ],
+   "init": "(client: 'str', path: 'Optional[Path]' = None) -> 'None'",
+   "kind": "class",
+   "members": {
+    "build_context": "(self, user_id: 'str', tenant_id: 'str', channel: 'Channel', *, summary: 'Optional[str]' = None, focus: 'Optional[Mapping[str, Any]]' = None, realtime_enabled: 'bool' = False, s2s_enabled: 'bool' = False) -> 'PromptContext'",
+    "build_post_call_context": "(self, user_id: 'str', tenant_id: 'str', *, user_role: 'Optional[str]' = None, selected_sub_ta: 'Optional[str]' = None, s2s_enabled: 'bool' = False, visit: 'Optional[VisitInputs]' = None) -> 'PromptContext'",
+    "get_assist_prompt": "(self, tam_user_id: 'str', tenant_id: 'str', summary_until_last_run: 'Optional[str]' = None, pre_selected_context: 'Optional[Mapping[str, Any]]' = None, realtime_enabled: 'bool' = False, s2s_enabled: 'bool' = False) -> 'str'",
+    "get_post_call_appendix": "(self, tam_user_id: 'str', tenant_id: 'str', user_role: 'Optional[str]' = None, selected_sub_ta: 'Optional[str]' = None, s2s_enabled: 'bool' = False, crm_call_context: 'Optional[Mapping[str, Any]]' = None, pre_selected_context: 'Optional[Mapping[str, Any]]' = None, eager_resolutions: 'Optional[Sequence[Mapping[str, Any]]]' = None, pick_resolved: 'bool' = False) -> 'str'",
+    "get_post_call_prompt": "(self, tam_user_id: 'str', tenant_id: 'str', user_role: 'Optional[str]' = None, selected_sub_ta: 'Optional[str]' = None, s2s_enabled: 'bool' = False, crm_call_context: 'Optional[Mapping[str, Any]]' = None, pre_selected_context: 'Optional[Mapping[str, Any]]' = None, eager_resolutions: 'Optional[Sequence[Mapping[str, Any]]]' = None, pick_resolved: 'bool' = False) -> 'Tuple[str, str]'",
+    "get_run_category_prompt": "(self, kind: 'str', categories_with_desc: 'str', content: 'str') -> 'str'",
+    "get_session_extract_prompt": "(self, persona: 'Optional[str]' = None, sub_tas: 'Optional[Sequence[str]]' = None) -> 'Tuple[str, Dict[Tuple[str, ...], str]]'",
+    "get_system_prompt": "(self, provider_user_id: 'str', tenant_id: 'str', source: 'Optional[str]' = None, pre_selected_context: 'Optional[Mapping[str, Any]]' = None) -> 'str'",
+    "load_skill": "(self, name: 'str', ctx: 'PromptContext') -> 'str'",
+    "pick_prompt": "(self, kind: 'str', ctx: 'PromptContext')",
+    "post_call_appendix": "(self, ctx: 'PromptContext') -> 'str'",
+    "problems": "(self) -> 'Tuple[str, ...]'",
+    "render": "(self, kind: 'str', ctx: 'PromptContext') -> 'RenderedPrompt'",
+    "skill_files": "(self, ctx: 'PromptContext') -> 'dict[str, str]'",
+    "text": "(self) -> 'str'"
+   }
+  },
+  "MessageMap": {
+   "bases": [
+    "str",
+    "Enum"
+   ],
+   "init": "(*values)",
+   "kind": "class",
+   "members": {}
+  },
+  "MissingExtension": {
+   "bases": [
+    "LookupError"
+   ],
+   "init": "(...)",
+   "kind": "class",
+   "members": {}
+  },
+  "Need": {
+   "bases": [
+    "StrEnum"
+   ],
+   "init": "(*values)",
+   "kind": "class",
+   "members": {}
+  },
+  "NormalizedAlert": {
+   "bases": [
+    "BaseModel"
+   ],
+   "init": "(*, external_ref: str, rep_email: Optional[str] = None, external_rep_id: Optional[str] = None, title: Optional[str] = None, body: Optional[str] = None, alert_type: Optional[str] = None, entity_type: Optional[str] = None, session_ids: List[str] = [], attributes: Dict[str, Any] = {}, raw_payload: Dict[str, Any] = {}, account_id: Optional[int] = None, account_name: Optional[str] = None, hcp_name: Optional[str] = None, expiry_date: Optional[datetime.datetime] = None, reason_for_alert: Optional[str] = None, source_created_at: Optional[datetime.datetime] = None, call_timestamp: Optional[datetime.datetime] = None, source_status: Optional[str] = None) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "NotificationChannels": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "get_email_config": "(self, tenant_name: str) -> Dict[str, Any]",
+    "get_email_template": "(self, event_id: str) -> Optional[Dict[str, Any]]",
+    "register_device": "(self, user_id: str, device_token: str) -> Optional[str]",
+    "send_push": "(self, user_id: str, tokens: List[str], notification_data: Dict[str, Any], push_template: Dict[str, Any], handler_name: str, notification_id: Optional[str] = None) -> Dict[str, Any]"
+   }
+  },
+  "NotificationEnqueue": {
+   "bases": [],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "enqueue": "(self, config: control_plane.features.notifications.domain.data_models.NotificationConfig, methods: List[control_plane.features.notifications.domain.data_models.NotificationMethod], delay_seconds: int = 0, notification_id: Optional[str] = None) -> dict",
+    "queue_url": "property"
+   }
+  },
+  "OptionalUser": {
+   "kind": "function",
+   "signature": "(*args, **kwargs)"
+  },
+  "PRECALL_USAGE_FLAG_KEY": {
+   "kind": "value",
+   "type": "str"
+  },
+  "Part": {
+   "bases": [
+    "Section"
+   ],
+   "init": "(path: 'Path', gaps: 'Optional[Mapping[str, Section]]' = None, when: 'Optional[Condition]' = None)",
+   "kind": "class",
+   "members": {
+    "problems": "(self) -> 'Tuple[str, ...]'",
+    "render": "(self, ctx: 'PromptContext') -> 'str'"
+   }
+  },
+  "Persona": {
+   "bases": [
+    "BaseModel"
+   ],
+   "init": "(*, id: uuid.UUID, tenant_id: uuid.UUID, persona_code: str, name: str) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "PersonaAssignment": {
+   "bases": [
+    "BaseModel"
+   ],
+   "init": "(*, tenant_id: uuid.UUID, user_id: uuid.UUID, persona_id: uuid.UUID, persona_code: str, product: str | None = None, ta: str | None = None, sub_ta: str | None = None, sub_tas: tuple[str, ...] = (), ecosystem_code: tuple[str, ...] = (), ecosystem_name: tuple[str, ...] = (), assignment_start_date: tuple[datetime.date, ...] = (), assignment_end_date: tuple[datetime.date, ...] = ()) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "Picklist": {
+   "bases": [],
+   "init": "(values: 'tuple[PicklistValue, ...]' = (), controller_values: 'dict[str, int]' = <factory>) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "PicklistValue": {
+   "bases": [],
+   "init": "(value: 'str', label: 'str', valid_for: 'tuple[int, ...]' = ()) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "Pin": {
+   "kind": "function",
+   "signature": "(*args, **kwargs)"
+  },
+  "PollPageResult": {
+   "bases": [],
+   "init": "(raw_records: 'tuple[dict[str, Any], ...]', current_page: 'int', total_pages: 'int', max_source_created_at: 'datetime | None' = None) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "PostCallRequestV2": {
+   "bases": [],
+   "init": "(session_id: str, persona: str, call_datetime: str, call_date: str | None = None, call_channel: str | None = None, call_type: str | None = None, duration_minutes: int | None = None, status: str | None = None, summary: str | None = None, hco_account_id: str | None = None, hco_address_id: str | None = None, territory_id: str | None = None, address_line_1: str | None = None, address_line_2: str | None = None, city: str | None = None, state: str | None = None, zip_code: str | None = None, call_record_type_id: str | None = None, call_discussion_record_type_id: str | None = None, hcps: tuple[control_plane.connectors.crm.crm.request.RequestHcp, ...] = <factory>, discussed_products: tuple[control_plane.connectors.crm.crm.request.DiscussedProduct, ...] = <factory>) -> None",
+   "kind": "class",
+   "members": {
+    "detailed_products_display": "property",
+    "has_hco": "property"
+   }
+  },
+  "PostCallSubmitted": {
+   "bases": [
+    "Event"
+   ],
+   "init": "(session_id: 'str', tenant_id: 'str | None' = None) -> None",
+   "kind": "class",
+   "members": {
+    "from_message": "(body: 'dict[str, Any]') -> 'Self'",
+    "matches": "(body: 'dict[str, Any]') -> 'bool'",
+    "message_attributes": "(self) -> 'dict[str, Any] | None'",
+    "to_message": "(self) -> 'dict[str, Any]'"
+   }
+  },
+  "PostCallVoiceHooks": {
+   "bases": [],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "s2s_end_call_sign_off": "(self) -> Optional[str]"
+   }
+  },
+  "PreparedCode": {
+   "bases": [],
+   "init": "(code: str, shown_code: str, rejection: Optional[str] = None) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "PromptBuilder": {
+   "bases": [],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "finish": "(self, text: 'str', ctx: 'PromptContext') -> 'str'",
+    "matches": "(ctx: 'PromptContext') -> 'bool'",
+    "problems": "() -> 'Tuple[str, ...]'",
+    "render": "(self, ctx: 'PromptContext') -> 'RenderedPrompt'"
+   }
+  },
+  "PromptContext": {
+   "bases": [],
+   "init": "(tenant: 'str', channel: 'Channel', user_id: 'str', now: 'datetime', summary: 'Optional[str]' = None, focus: 'Optional[Mapping[str, Any]]' = None, realtime_enabled: 'bool' = False, s2s_enabled: 'bool' = False, surface: 'Optional[str]' = None, visit: 'Optional[VisitInputs]' = None, detail: 'Any' = None) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "PromptTemplateError": {
+   "bases": [
+    "ValueError"
+   ],
+   "init": "(...)",
+   "kind": "class",
+   "members": {}
+  },
+  "PromptedModel": {
+   "bases": [],
+   "init": "(model: 'Any', prompt: 'RenderedPrompt', route: 'Route', metadata: 'dict[str, Any]' = <factory>) -> None",
+   "kind": "class",
+   "members": {
+    "vendor": "property"
+   }
+  },
+  "RenderedPrompt": {
+   "bases": [],
+   "init": "(text: 'str', variant: 'str', skills_catalog: 'str' = '') -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "RequestHcp": {
+   "bases": [],
+   "init": "(account_id: str, name: str | None = None) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "RoutingUnavailable": {
+   "bases": [
+    "Exception"
+   ],
+   "init": "(message: 'str', *, operation: 'Optional[str]' = None, status_code: 'Optional[int]' = None)",
+   "kind": "class",
+   "members": {}
+  },
+  "RunFinished": {
+   "bases": [],
+   "init": "(messages: 'list') -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "S2SCallConfig": {
+   "bases": [],
+   "init": "(options: Optional[Dict[str, Any]]) -> None",
+   "kind": "class",
+   "members": {
+    "resolve": "(tenant_id: str, user_email: Optional[str], call_type: str) -> 'S2SCallConfig'"
+   }
+  },
+  "SDK_VERSION": {
+   "kind": "value",
+   "type": "str"
+  },
+  "Sandbox": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "run": "(self, code: 'str', *, workdir: 'Optional[str]' = None, timeout: 'float' = 15.0, data_tar_base64: 'Optional[str]' = None) -> 'tuple[int, str]'"
+   }
+  },
+  "SdkDeprecationWarning": {
+   "bases": [
+    "DeprecationWarning"
+   ],
+   "init": "(...)",
+   "kind": "class",
+   "members": {}
+  },
+  "SdkIncompatible": {
+   "bases": [
+    "ValueError"
+   ],
+   "init": "(...)",
+   "kind": "class",
+   "members": {}
+  },
+  "SearchUnavailableError": {
+   "bases": [
+    "Exception"
+   ],
+   "init": "(...)",
+   "kind": "class",
+   "members": {}
+  },
+  "Section": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "problems": "(self) -> 'Tuple[str, ...]'",
+    "render": "(self, ctx: 'PromptContext') -> 'str'"
+   }
+  },
+  "SeedCatalog": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "tools": "(self, tenant_id: 'str') -> 'Sequence[Mapping[str, Any]]'"
+   }
+  },
+  "SessionExtractForms": {
+   "bases": [],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "get_form": "(self, persona: Optional[str] = None) -> Optional[Dict[str, Any]]"
+   }
+  },
+  "SessionSearchProvider": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "search": "(self, *, user_id: str | None, tam_user_id: str | None, query: str = '', session_types: list[str] | None = None, date_from: datetime.datetime | None = None, date_to: datetime.datetime | None = None, limit: int = 20, offset: int = 0) -> dict[str, typing.Any]"
+   }
+  },
+  "SessionStore": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "complete_execution": "(self, session_id: 'str') -> 'None'",
+    "get_past_event_for_session_run": "(self, session_id: 'str', run_id: 'str') -> 'Optional[str]'",
+    "get_session_run_stream_status": "(self, session_id: 'str', run_id: 'str') -> 'Optional[str]'",
+    "graceful_shutdown": "(self) -> 'None'",
+    "handle_session_run_streaming_status": "(self, session_id: 'str', status: 'str', run_id: 'str') -> 'None'",
+    "publish": "(self, session_id: 'str', event_data: 'Dict[str, Any]') -> 'None'",
+    "remove_session_run_from_redis": "(self, session_id: 'str', run_id: 'str') -> 'None'",
+    "start_execution": "(self, session_id: 'str') -> 'None'",
+    "subscribe": "(self, session_id: 'str') -> 'AsyncGenerator[Any, None]'"
+   }
+  },
+  "SessionWorkflow": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "generate_and_save_conversation_summary": "(self, session_id: str, transcript: List[Dict], session_type: str, tam_user_id: Optional[str], user_id: str, tenant_id: str, raw_transcript: str = '', persona: Optional[str] = None, prompt_variant: Optional[str] = None, eager_tool_resolution: Optional[List[Dict]] = None) -> Tuple[Optional[List[Dict]], Optional[dict]]",
+    "generate_and_save_session_conversation_summary": "(self, session_id: str, run_id: str) -> None",
+    "generate_and_save_session_title": "(self, session_id: str, messages: List[Dict], tam_user_id: Optional[str] = None) -> Optional[str]",
+    "get_title_llm": "(self)",
+    "run_post_save_compliance_review": "(self, session_id: str, run_id: Optional[str]) -> None",
+    "run_post_save_feature_extraction": "(self, session_id: str, run_id: str, feature_ctx: Optional[dict]) -> None"
+   }
+  },
+  "SiteDetail": {
+   "bases": [
+    "_Frozen"
+   ],
+   "init": "(*, type: Literal['site_detail'] = 'site_detail', pin_id: str, provider_id: str, site_name: str, site_type: Optional[str] = None, flags: control_plane.features.field_insights.domain.smart_routing.Flags = <factory>, address: Optional[str] = None, latitude: Optional[float] = None, longitude: Optional[float] = None, nav_url: Optional[str] = None, directive: Optional[control_plane.features.field_insights.domain.smart_routing.MapDirective] = None) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "Skill": {
+   "bases": [],
+   "init": "(name: 'str', description: 'str', path: 'Path', body: 'str') -> None",
+   "kind": "class",
+   "members": {
+    "catalog_line": "property"
+   }
+  },
+  "SkillError": {
+   "bases": [
+    "LookupError"
+   ],
+   "init": "(...)",
+   "kind": "class",
+   "members": {}
+  },
+  "SkillLibrary": {
+   "bases": [],
+   "init": "(root: 'Path', *, gaps: 'Optional[Mapping[str, Mapping[str, Section]]]' = None, when: 'Optional[SkillFilter]' = None) -> 'None'",
+   "kind": "class",
+   "members": {
+    "available": "(self, ctx: 'PromptContext') -> 'Tuple[Skill, ...]'",
+    "catalog": "(self, ctx: 'PromptContext') -> 'str'",
+    "files": "(self, ctx: 'PromptContext') -> 'Dict[str, str]'",
+    "get": "(self, name: 'str', ctx: 'PromptContext') -> 'Skill'",
+    "problems": "(self) -> 'Tuple[str, ...]'",
+    "render": "(self, name: 'str', ctx: 'PromptContext') -> 'str'",
+    "skills": "(self) -> 'Tuple[Skill, ...]'"
+   }
+  },
+  "SmartRoutingService": {
+   "bases": [],
+   "init": "(provider: 'SmartRoutingSource', routing: 'GoogleRoutingService', *, clock: 'Callable[[], date]' = <built-in method today of type object>) -> 'None'",
+   "kind": "class",
+   "members": {
+    "hcp_detail": "(self, rep_user_id: 'str', provider_id: 'str') -> 'HcpDetail'",
+    "load_territory": "(self, rep_user_id: 'str', lat: 'float', lng: 'float', radius_miles: 'Optional[float]', filter: 'Optional[str]' = None, cluster: 'bool' = False, origin_label: 'Optional[str]' = None) -> 'TerritoryMap'",
+    "plan_day": "(self, rep_user_id: 'str', lat: 'float', lng: 'float', radius_miles: 'Optional[float]', max_stops: 'int', filter: 'Optional[str]' = None, pin_ids: 'Optional[list[str]]' = None) -> 'Itinerary'",
+    "site_detail": "(self, rep_user_id: 'str', provider_id: 'str') -> 'SiteDetail'"
+   }
+  },
+  "SmartRoutingSource": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "detail_url": "(self, pin_type: str, provider_id: str) -> str",
+    "get_hcp_detail": "(self, rep_user_id: str, provider_id: str) -> Optional[control_plane.features.field_insights.domain.smart_routing.HcpDetail]",
+    "get_plan_candidates": "(self, rep_user_id: str, lat: float, lng: float, radius_miles: float, max_stops: int, filter: Optional[str], pin_ids: Optional[list[str]]) -> list[control_plane.features.field_insights.domain.smart_routing.TerritoryEntity]",
+    "get_routing_config": "(self) -> dict",
+    "get_site_detail": "(self, rep_user_id: str, provider_id: str) -> Optional[control_plane.features.field_insights.domain.smart_routing.SiteDetail]",
+    "get_territory": "(self, rep_user_id: str, lat: float, lng: float, radius_miles: float, filter: Optional[str]) -> list[control_plane.features.field_insights.domain.smart_routing.TerritoryEntity]",
+    "get_unmapped_items": "(self, rep_user_id: str) -> list[control_plane.features.field_insights.domain.smart_routing.UnmappedItem]",
+    "is_in_territory": "(self, rep_user_id: str, pin_id: str) -> bool",
+    "score_factors": "(self, entity: control_plane.features.field_insights.domain.smart_routing.TerritoryEntity) -> dict[str, float]",
+    "score_reasons": "(self, entity: control_plane.features.field_insights.domain.smart_routing.TerritoryEntity) -> list[str]"
+   }
+  },
+  "Snapshot": {
+   "bases": [],
+   "init": "(records: 'Mapping[str, ToolRecord]', catalog_version: 'int') -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "SqlSource": {
+   "bases": [
+    "CatalogSource"
+   ],
+   "init": "(reader: 'Any', *, name: 'str' = 'db', docs: 'Optional[Docs]' = None, redact: 'Sequence[str]' = (), infer_relations: 'bool' = True) -> 'None'",
+   "kind": "class",
+   "members": {
+    "entities": "(self, *, allowed: 'Optional[set[str]]' = None) -> 'Sequence[Entity]'",
+    "sqlite": "(connect: 'Callable[[], sqlite3.Connection]', **kw: 'Any') -> \"'SqlSource'\""
+   }
+  },
+  "SqsTransport": {
+   "bases": [
+    "Transport"
+   ],
+   "init": "(queue_urls: 'Mapping[str, str | None]', client: 'SQSClient | None' = None)",
+   "kind": "class",
+   "members": {
+    "from_settings": "(settings: 'EventSettings', client: 'SQSClient | None' = None) -> 'SqsTransport'",
+    "send": "(self, event: 'Event') -> 'None'"
+   }
+  },
+  "StructuredDataRefresh": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "build_structured_data_metadata": "(self, provider_user_id: 'str', tenant_id: 'str', persona: 'Optional[str]' = None, include_tenant_config: 'bool' = True) -> 'List[Dict[str, Any]]'"
+   }
+  },
+  "TenantConfigSource": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "crm_v1_requires_hcp_site_corp": "(self) -> bool",
+    "get_mobile_deep_link": "(self, session_id: str, tokens: Any, user: Any) -> str",
+    "get_tenant_config": "(self, tenant_id: str) -> Dict[str, Any]"
+   }
+  },
+  "TenantContext": {
+   "bases": [
+    "BaseModel"
+   ],
+   "init": "(*, name: str, environment: str, config: control_plane.tenancy.domain.client_config.ClientConfig) -> None",
+   "kind": "class",
+   "members": {
+    "canonical": "(self, value: 'str | None') -> 'str'",
+    "data_tenant": "property",
+    "is_data_tenant": "(self, value: 'str | None') -> 'bool'",
+    "is_same_tenant": "(self, value: 'str | None') -> 'bool'"
+   }
+  },
+  "TenantSettingsConfig": {
+   "bases": [
+    "CrmConfigPort"
+   ],
+   "init": "(fetch: Optional[Callable[[str], dict]] = None)",
+   "kind": "class",
+   "members": {
+    "get_connection": "(self, tenant: str) -> control_plane.features.call_logging.domain.models.connection.ConnectionConfig",
+    "get_record_url_template": "(self, tenant: str) -> str | None",
+    "get_write_transport": "(self, tenant: str) -> control_plane.features.call_logging.domain.models.write_transport.WriteTransport"
+   }
+  },
+  "TerritoryEntity": {
+   "bases": [
+    "_Frozen"
+   ],
+   "init": "(*, pin_id: str, pin_type: Literal['site', 'hcp'], provider_id: str, lat: float, lng: float, label: control_plane.features.field_insights.domain.smart_routing.Label, flags: control_plane.features.field_insights.domain.smart_routing.Flags = <factory>, last_visit_date: Optional[datetime.date] = None, straight_line_mi: Optional[float] = None, affiliated_account: Optional[str] = None, target_count: Optional[int] = None) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "TerritoryMap": {
+   "bases": [
+    "_Frozen"
+   ],
+   "init": "(*, type: Literal['territory_map'] = 'territory_map', map_center: Optional[control_plane.features.field_insights.domain.smart_routing.MapCenter] = None, radius_miles: Optional[float] = None, unmapped_items: list[control_plane.features.field_insights.domain.smart_routing.UnmappedItem] = <factory>, directive: Optional[control_plane.features.field_insights.domain.smart_routing.MapDirective] = None, pins: list[typing.Annotated[typing.Union[control_plane.features.field_insights.domain.smart_routing.SitePin, control_plane.features.field_insights.domain.smart_routing.HcpPin, control_plane.features.field_insights.domain.smart_routing.ClusterPin], FieldInfo(annotation=NoneType, required=True, discriminator='pin_type')]] = <factory>) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "TextNormalizer": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "get_dictation_replacements": "(self, tenant_id: str) -> List[Tuple[str, str, int]]",
+    "get_text_replacements": "(self, tenant_id: str) -> List[Tuple[str, str, int]]"
+   }
+  },
+  "Tokens": {
+   "bases": [],
+   "init": "(access_token: 'str', id_token: 'str', refresh_token: 'str', expires_in: 'int' = 3600) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "ToolCall": {
+   "bases": [
+    "EventBody"
+   ],
+   "init": "(call_id: 'str' = '', tool: 'str' = '', version: 'int' = 0, hash: 'str' = '', args_hash: 'str' = '', op_class: 'str' = 'read', args: 'Optional[dict]' = None) -> None",
+   "kind": "class",
+   "members": {
+    "to_body": "(self) -> 'dict[str, Any]'"
+   }
+  },
+  "ToolCapability": {
+   "bases": [
+    "StrEnum"
+   ],
+   "init": "(*values)",
+   "kind": "class",
+   "members": {}
+  },
+  "ToolEvent": {
+   "bases": [],
+   "init": "(id: 'str', body: 'EventBody') -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "ToolExecutor": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "execute": "(self, version: 'ToolVersion', args: 'Mapping[str, Any]', ctx: 'Mapping[str, Any]', limits: 'Limits') -> 'ExecutionResult'"
+   }
+  },
+  "ToolInjector": {
+   "bases": [],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "fill": "(self, tool: 'BaseTool', args: 'Mapping[str, Any]', values: 'Mapping[str, Any]', channel: 'str' = 'chat') -> 'dict[str, Any]'",
+    "refusal": "(self, tool: 'BaseTool', values: 'Mapping[str, Any]') -> 'Optional[str]'",
+    "voice_args": "(self, tool: 'BaseTool', arguments: 'Mapping[str, Any]', metadata: 'Mapping[str, Any]') -> 'dict[str, Any]'"
+   }
+  },
+  "ToolProvider": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "tool_by_name": "(self, tenant_id: 'str', tool_name: 'str') -> 'Optional[BaseTool]'",
+    "tool_name": "(self, tool_id: 'str') -> 'Optional[str]'",
+    "tools": "(self, tenant_id: 'str') -> 'List[BaseTool]'",
+    "tools_for_session": "(self, tenant_id: 'str', persona: 'Optional[str]' = None, provider_user_id: 'Optional[str]' = None) -> 'List[BaseTool]'"
+   }
+  },
+  "ToolResult": {
+   "bases": [
+    "EventBody"
+   ],
+   "init": "(call_id: 'str' = '', ok: 'bool' = True, summary: 'str' = '', error_kind: 'str' = '', duration_ms: 'int' = 0, artifact: 'str' = '', output: 'str' = '', chars: 'int' = 0) -> None",
+   "kind": "class",
+   "members": {
+    "to_body": "(self) -> 'dict[str, Any]'"
+   }
+  },
+  "ToolScope": {
+   "bases": [],
+   "init": "(tenant_id: 'str', user_id: 'Optional[str]' = None) -> None",
+   "kind": "class",
+   "members": {
+    "is_tenant": "property",
+    "key": "property",
+    "tenant_scope": "(self) -> 'Scope'"
+   }
+  },
+  "ToolSpec": {
+   "bases": [],
+   "init": "(name: 'str', chat_description: 'Optional[str]' = None, voice_description: 'Optional[str]' = None, args_schema: 'Any' = None, params: 'Tuple[ParamSpec, ...]' = (), voice_required: 'Tuple[str, ...]' = (), voice: 'Optional[VoiceBinding]' = None) -> None",
+   "kind": "class",
+   "members": {
+    "param_names": "(self, surface: 'str') -> 'Tuple[str, ...]'",
+    "voice_properties": "(self) -> 'Dict[str, Any]'"
+   }
+  },
+  "ToolStore": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "append": "(self, scope: 'Scope', events: 'Sequence[Event]', *, actor: 'Actor', expected_catalog_version: 'Optional[int]' = None) -> 'list[Envelope]'",
+    "load": "(self, scope: 'Scope') -> 'Snapshot'",
+    "promote": "(self, scope: 'Scope', tool: 'str', version_hash: 'str', decision: 'PromotionDecision', *, promotion_id: 'str', actor: 'Actor') -> 'PromotionResult'",
+    "read_log": "(self, scope: 'Scope', after_seq: 'int' = 0) -> 'list[Envelope]'"
+   }
+  },
+  "ToolVersionEvent": {
+   "bases": [
+    "EventBody"
+   ],
+   "init": "(tool: 'str' = '', version: 'int' = 0, hash: 'str' = '', state: 'str' = '', by: 'str' = '', base_hash: 'str' = '', reason: 'str' = '', content: 'Optional[dict]' = None) -> None",
+   "kind": "class",
+   "members": {
+    "to_body": "(self) -> 'dict[str, Any]'"
+   }
+  },
+  "UnmappedItem": {
+   "bases": [
+    "_Frozen"
+   ],
+   "init": "(*, pin_type: Literal['site', 'hcp'], provider_id: str, name: str, reason: str) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "UserAttributeSource": {
+   "bases": [
+    "Protocol"
+   ],
+   "init": "(*args, **kwargs)",
+   "kind": "class",
+   "members": {
+    "get_user_data": "(self, tenant: 'str', user_id: 'str') -> 'dict[str, Any] | None'"
+   }
+  },
+  "UserDirectory": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "get_all_user_data": "(self) -> Dict[str, Dict]",
+    "get_all_user_data_async": "(self) -> Dict[str, Dict]",
+    "get_user_data": "(self, tenant_id: str, user_id: str) -> Optional[Dict]",
+    "is_user": "(self, provider_user_id: str) -> bool",
+    "is_valid_user": "(self, provider_user_id: str, persona: str | None = None) -> bool",
+    "load": "(self) -> None",
+    "load_user_directory": "(self, persona: str | None = None) -> int",
+    "refresh_cache": "(self) -> int",
+    "selected_user_persona": "(self, tenant_id: str, provider_user_id: str, default_persona: str) -> Optional[str]",
+    "user_exists": "(self, tenant_id: str, user_id: str) -> bool"
+   }
+  },
+  "UserLookupService": {
+   "bases": [],
+   "init": "(*, transaction: 'Callable[[], AbstractContextManager[Any]] | None' = None) -> 'None'",
+   "kind": "class",
+   "members": {
+    "get_acl_entry_by_provider_user_id": "(self, provider_user_id: 'str | None') -> 'dict[str, Any] | None'",
+    "user_id_by_provider_user_id": "(self, provider_user_id: 'str | None') -> 'str | None'"
+   }
+  },
+  "UsersConfig": {
+   "bases": [
+    "_Frozen"
+   ],
+   "init": "(*, allow: tuple[control_plane.tenancy.domain.client_config.AllowedUser, ...] = ()) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "CrmClientAdapter": {
+   "bases": [
+    "CrmClientPort"
+   ],
+   "init": "(connection: control_plane.features.call_logging.domain.models.connection.ConnectionConfig, client=None)",
+   "kind": "class",
+   "members": {
+    "get_record": "(self, object_type: str, record_id: str) -> dict",
+    "picklist_values": "(self, object_type: str, record_type_id: str, field: str) -> dict",
+    "query": "(self, soql: str) -> list[dict]",
+    "submit_composite": "(self, composite: dict) -> dict"
+   }
+  },
+  "CrmCredentials": {
+   "bases": [],
+   "init": "(api_base_url: 'str', client_id: 'str', client_secret: 'str', username: 'str' = '', password: 'str' = '', grant_type: 'str' = 'password', api_version: 'str' = 'v62.0') -> None",
+   "kind": "class",
+   "members": {
+    "from_tenant_config": "(config: 'dict', api_version: 'str' = 'v62.0') -> 'CrmCredentials'"
+   }
+  },
+  "CrmCrmConnector": {
+   "bases": [
+    "CrmConnector"
+   ],
+   "init": "(credentials: 'CrmCredentials', client: 'CrmClient | None' = None)",
+   "kind": "class",
+   "members": {
+    "call_status": "(calls: 'Iterable[dict]') -> 'str | None'",
+    "existing_external_ids": "(self, object_type: 'str', external_ids: 'Iterable[str]') -> 'set[str]'",
+    "from_tenant_config": "(config: 'dict', api_version: 'str' = 'v62.0') -> 'CrmCrmConnector'",
+    "get_call": "(self, call_id: 'str') -> 'list[dict]'",
+    "get_record": "(self, object_type: 'str', record_id: 'str') -> 'dict'",
+    "picklist_values": "(self, object_type: 'str', record_type_id: 'str', field: 'str') -> 'Picklist'",
+    "query": "(self, query: 'str') -> 'list[dict]'",
+    "record_url": "(template_or_base: 'str | None', record_id: 'str') -> 'str | None'",
+    "submit_composite": "(self, composite_payload: 'dict') -> 'CompositeResult'"
+   }
+  },
+  "CrmPlannedCallsAdapter": {
+   "bases": [
+    "PlannedCallsPort"
+   ],
+   "init": "(tenant: 'str', client: 'CrmClientPort')",
+   "kind": "class",
+   "members": {
+    "get_calendar_calls": "(self, rep_email: 'str', start_date: 'str', end_date: 'str') -> 'list[dict]'",
+    "get_rep_schedule": "(self, rep_email: 'str', window_days: 'int' = 7) -> 'str'"
+   }
+  },
+  "CrmProviderV2": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "build_post_call_composite": "(self, request: control_plane.connectors.crm.crm.request.PostCallRequestV2, persona: str, discussed_brands: list[str], api_version: str) -> Dict[str, Any]",
+    "get_key": "(self) -> str"
+   }
+  },
+  "VisitInputs": {
+   "bases": [],
+   "init": "(crm_call_context: 'Optional[Mapping[str, Any]]' = None, pre_selected_context: 'Optional[Mapping[str, Any]]' = None, eager_resolutions: 'Optional[Tuple[Mapping[str, Any], ...]]' = None, pick_resolved: 'bool' = False) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "VoiceAgentConfig": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "get_agent_name": "(self, tenant_id: str, session_type: str) -> str",
+    "get_chunk_plan": "(self, tenant_id: str) -> Dict[str, Any]",
+    "get_dictation_keyterms": "(self, tenant_id: str) -> List[str]",
+    "get_gpt_live_config": "(self, tenant_id: str, user_email: Optional[str] = None, call_type: str = 'pre_call', s2s_config: Optional[control_plane.features.voice.extension_points.S2SCallConfig] = None) -> Dict[str, Any]",
+    "get_keyterm": "(self, tenant_id: str, sub_ta: Optional[str] = None) -> List[str]",
+    "get_model_config": "(self, tenant_id: str, system_prompt: str, tools: List[Dict[str, Any]]) -> Dict[str, Any]",
+    "get_post_call_message_plan": "(self) -> Dict[str, Any]",
+    "get_realtime_config": "(self, tenant_id: str, user_email: Optional[str] = None, call_type: str = 'pre_call', s2s_config: Optional[control_plane.features.voice.extension_points.S2SCallConfig] = None) -> Dict[str, Any]",
+    "get_replacements": "(self, tenant_id: str) -> List[Dict[str, Any]]",
+    "get_transcriber": "(self, tenant_id: str, sub_ta: Optional[str] = None, user_email: Optional[str] = None) -> Dict[str, Any]",
+    "get_voice": "(self, tenant_id: str) -> Dict[str, Any]",
+    "get_voice_id": "(self, tenant_id: str) -> str",
+    "use_custom_voice_for_assist": "(self, tenant_id: str) -> bool"
+   }
+  },
+  "VoiceAgentPrompt": {
+   "bases": [
+    "AgentPrompt"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "core_text": "(self, ctx: 'PromptContext') -> 'str'",
+    "finish": "(self, text: 'str', ctx: 'PromptContext') -> 'str'",
+    "load_skill": "(self, name: 'str', ctx: 'PromptContext') -> 'str'",
+    "matches": "(ctx: 'PromptContext') -> 'bool'",
+    "problems": "() -> 'Tuple[str, ...]'",
+    "render": "(self, ctx: 'PromptContext') -> 'RenderedPrompt'",
+    "skill_files": "(self, ctx: 'PromptContext') -> 'Dict[str, str]'"
+   }
+  },
+  "VoiceCall": {
+   "bases": [],
+   "init": "(call_id: 'str | None', status: 'str | None', connection_url: 'str | None' = None, token: 'str | None' = None, room_name: 'str | None' = None, participant_name: 'str | None' = None, expires_at: 'str | None' = None, eval_run_id: 'str | None' = None, sdp_answer: 'str | None' = None, raw: 'dict[str, Any] | None' = None) -> None",
+   "kind": "class",
+   "members": {}
+  },
+  "VoiceConnector": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "create_call": "(self, assistant_config: 'dict[str, Any]', session_id: 'str', run_id: 'str') -> 'VoiceCall'"
+   }
+  },
+  "VoiceConnectorError": {
+   "bases": [
+    "Exception"
+   ],
+   "init": "(detail: 'str', status_code: 'int') -> 'None'",
+   "kind": "class",
+   "members": {}
+  },
+  "VoiceTools": {
+   "bases": [
+    "ABC"
+   ],
+   "init": "()",
+   "kind": "class",
+   "members": {
+    "get_post_call_tools": "(self, tenant_id: str, sub_ta: Optional[str] = None, user_role: Optional[str] = None, pre_selected_context: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]",
+    "get_tools": "(self, tenant_id: str) -> List[Dict[str, Any]]",
+    "get_tools_for_persona": "(self, tenant_id: str, persona: Optional[str] = None, tam_user_id: Optional[str] = None) -> List[Dict[str, Any]]",
+    "resolve_pre_selected_context": "(self, tenant_id: str, user_id: str, pre_selected_context: Dict[str, Any]) -> Optional[List[Dict[str, Any]]]"
+   }
+  },
+  "Wrap": {
+   "bases": [
+    "Section"
+   ],
+   "init": "(inner: 'Section', before: 'str' = '', after: 'str' = '')",
+   "kind": "class",
+   "members": {
+    "problems": "(self) -> 'Tuple[str, ...]'",
+    "render": "(self, ctx: 'PromptContext') -> 'str'"
+   }
+  },
+  "async_transaction": {
+   "kind": "function",
+   "signature": "() -> 'AbstractAsyncContextManager[AsyncSession]'"
+  },
+  "browse_storage": {
+   "kind": "function",
+   "signature": "() -> control_plane.connectors.storage.s3.S3Storage"
+  },
+  "build_eager_tool_resolution_messages": {
+   "kind": "function",
+   "signature": "(eager_tool_resolution: Dict[str, Any], run_id: Optional[str]) -> List[Dict[str, Any]]"
+  },
+  "builtin_tool_spec": {
+   "kind": "function",
+   "signature": "(name: 'str') -> 'Any'"
+  },
+  "capture_message": {
+   "kind": "function",
+   "signature": "(message: str, level: str = 'info', tags: Optional[Dict[str, str]] = None, contexts: Optional[Dict[str, Dict[str, Any]]] = None, extra: Optional[Dict[str, Any]] = None, user_info: Optional[Dict[str, str]] = None) -> str"
+  },
+  "check_sdk_compat": {
+   "kind": "function",
+   "signature": "(spec: 'str | None', *, pack: 'str' = 'the pack', version: 'str' = '1.12.0') -> 'None'"
+  },
+  "client_extensions": {
+   "kind": "function",
+   "signature": "(tenant_id: 'str | None') -> 'ExtensionRegistry'"
+  },
+  "coerce_lat_lng": {
+   "kind": "function",
+   "signature": "(latitude: 'Any', longitude: 'Any') -> 'tuple[Optional[float], Optional[float]]'"
+  },
+  "crm_call_records": {
+   "kind": "value",
+   "type": "module"
+  },
+  "deprecated": {
+   "kind": "function",
+   "signature": "(reason: 'str', *, since: 'str', removed_in: 'str | None' = None, replacement: 'str | None' = None) -> 'Callable[[_FN], _FN]'"
+  },
+  "external_crm_mappings": {
+   "kind": "value",
+   "type": "module"
+  },
+  "filter_for_scope": {
+   "kind": "function",
+   "signature": "(entries: 'Iterable[Dict[str, Any]]', scope: 'Optional[str]') -> 'List[Dict[str, Any]]'"
+  },
+  "flush_langfuse": {
+   "kind": "function",
+   "signature": "() -> None"
+  },
+  "fuzzy_params": {
+   "kind": "function",
+   "signature": "(search: str) -> Dict[str, Any]"
+  },
+  "fuzzy_score": {
+   "kind": "function",
+   "signature": "(indexed_col: str, other_cols: List[str]) -> str"
+  },
+  "fuzzy_where": {
+   "kind": "function",
+   "signature": "(indexed_col: str, other_cols: List[str]) -> str"
+  },
+  "generate_and_save_session_title": {
+   "kind": "function",
+   "signature": "(session_id: str, messages: List[Dict], llm=None, terminology: str = '') -> Optional[str]"
+  },
+  "get_access_service": {
+   "kind": "function",
+   "signature": "() -> 'AccessService'"
+  },
+  "get_authenticated_user": {
+   "kind": "function",
+   "signature": "(user: 'Annotated[User | None, Depends(get_optional_user)]') -> 'User'"
+  },
+  "get_opensearch_client": {
+   "kind": "function",
+   "signature": "() -> control_plane.connectors.search.opensearch.OpenSearchClient"
+  },
+  "get_settings": {
+   "kind": "function",
+   "signature": "() -> 'Settings'"
+  },
+  "get_tenant_context": {
+   "kind": "function",
+   "signature": "() -> 'TenantContext'"
+  },
+  "get_tenant_id_by_name": {
+   "kind": "function",
+   "signature": "(tenant_name: 'str') -> 'uuid.UUID | None'"
+  },
+  "index_session_for_search": {
+   "kind": "function",
+   "signature": "(user_id: str, session_id: str, session_data: Dict, all_messages: List[Dict], session_summary: str, tam_name: str) -> None"
+  },
+  "inject_sentry_trace_into_sqs_attributes": {
+   "kind": "function",
+   "signature": "(attrs: Optional[Dict[str, Dict[str, str]]] = None) -> Dict[str, Dict[str, str]]"
+  },
+  "log_rating_prompt": {
+   "kind": "function",
+   "signature": "(log_entry: 'str') -> 'str'"
+  },
+  "make_pin_id": {
+   "kind": "function",
+   "signature": "(pin_type: 'str', provider_id: 'str') -> 'str'"
+  },
+  "mapped_table_names": {
+   "kind": "function",
+   "signature": "() -> 'frozenset[str]'"
+  },
+  "normalize_pre_selected_hcps": {
+   "kind": "function",
+   "signature": "(pre_selected_context: Dict[str, Any]) -> List[Dict[str, Any]]"
+  },
+  "parse_pin_id": {
+   "kind": "function",
+   "signature": "(pin_id: 'str') -> 'tuple[str, str]'"
+  },
+  "python_code_summary": {
+   "kind": "function",
+   "signature": "(code: str, gateway: Optional[control_plane.connectors.llm.gateway.LlmGateway] = None) -> dict"
+  },
+  "reconcile": {
+   "kind": "value",
+   "type": "module"
+  },
+  "redact_pii_regex": {
+   "kind": "function",
+   "signature": "(text: str) -> str"
+  },
+  "redact_transcript_with_phrases": {
+   "kind": "function",
+   "signature": "(transcript: List[Dict], phrases_to_redact: List[str]) -> List[Dict]"
+  },
+  "require_scope": {
+   "kind": "function",
+   "signature": "(scope: 'str', store: 'str', detail: 'str | None' = None, *, status_code: 'int' = 403, optional: 'bool' = False) -> 'Any'"
+  },
+  "require_tenant": {
+   "kind": "function",
+   "signature": "(user: 'Any', deployment_tenant: 'str | None' = None) -> 'str'"
+  },
+  "run_python_with_sandbox": {
+   "kind": "function",
+   "signature": "(code: 'str', workdir: 'Optional[str]' = None, timeout: 'float' = 15.0, data_tar_base64: 'Optional[str]' = None) -> 'tuple[int, str]'"
+  },
+  "sdk_supports": {
+   "kind": "function",
+   "signature": "(spec: 'str', version: 'str' = '1.12.0') -> 'bool'"
+  },
+  "session_extract_input": {
+   "kind": "function",
+   "signature": "(messages: 'Any', session_date: 'Optional[str]' = None) -> 'str'"
+  },
+  "session_search_hit": {
+   "kind": "function",
+   "signature": "(row: 'SessionModel') -> 'dict[str, Any]'"
+  },
+  "soql": {
+   "kind": "value",
+   "type": "module"
+  },
+  "to_map_card": {
+   "kind": "function",
+   "signature": "(card: 'MapCard', directive: 'Optional[MapDirective]' = None) -> 'MapCard'"
+  },
+  "transaction": {
+   "kind": "function",
+   "signature": "() -> 'AbstractContextManager[Session]'"
+  }
+ },
+ "sdk_version": "1.12.0"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "adaptive-standards-clients",
+  "private": true,
+  "type": "module",
+  "description": "Official reference clients used by the standards tests (dev only)",
+  "dependencies": {
+    "@a2ui/react": "0.15.0",
+    "@a2ui/web_core": "0.15.0",
+    "@ag-ui/client": "1.0.4",
+    "jsdom": "26.1.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "rxjs": "7.8.1",
+    "zod": "3.25.76"
+  }
+}

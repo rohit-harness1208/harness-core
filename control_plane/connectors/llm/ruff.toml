@@ -1,0 +1,7 @@
+# connectors/llm/ is the one place that imports LLM SDKs.
+extend = "../../ruff.toml"
+
+[lint.flake8-tidy-imports.banned-api]
+"os.environ".msg = "Read settings from control_plane.config, not environment variables."
+"os.getenv".msg = "Read settings from control_plane.config, not environment variables."
+"os.putenv".msg = "Read settings from control_plane.config, not environment variables."
