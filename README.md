@@ -1,12 +1,16 @@
 # harness-core
 
-The agent harness and adaptive-learning core extracted from a larger assistant backend:
+An agent harness with an adaptive learning layer, extracted from a larger assistant backend.
 
-- `control_plane/agent/` — the agent kernel and runtimes, session and context handling, tool registry and runner, narration/streaming, speculation.
-- `control_plane/agent/adaptive/` — the adaptive layer: tool store and catalog, trust and approval gate, learning loop (curator, learner, skills, replay), UI adaptation, red-team and conformance suites.
-- `control_plane/sdk/` — the small contract a client plugs into.
-- `control_plane/connectors/llm`, `control_plane/connectors/sandbox` — model and sandbox adapters.
-- `control_plane/events/` — the event bus.
-- `tests/unit/control_plane/` — the matching unit tests.
+## What is here
+- `control_plane/agent/` the agent kernel and runtimes (deep agent, LangGraph), session and context handling, tool registry and runner, narration, streaming, speculation.
+- `control_plane/agent/adaptive/` the adaptive layer: tool store and catalog, trust and approval gate, the learning loop (curator, learner, skills, replay), UI adaptation, red-team and conformance suites.
+- `control_plane/sdk/` the contract a client plugs into. Client packs themselves are not included.
+- `control_plane/connectors/` LLM, sandbox, storage, search, alerts, identity, notifications and voice adapters, plus the CRM interface (vendor implementations removed).
+- `control_plane/{config,tenancy,auth,database,events,prompts,api,entrypoints}` the supporting modules the harness imports.
+- `control_plane/features/` the conversation, call-logging, voice, notification, analytics and admin services that drive the agent.
+- `libs/` shared libraries the above depend on (logging, sandbox isolation, data models, database repositories, caching, search, feature flags, ACLs, email, workflow helpers).
+- `tests/unit/control_plane/` the unit tests for the agent and SDK.
 
-This is a source drop, not a runnable package: it imports sibling modules (config, tenancy, database, prompts) that are not included. Company and client names have been removed or replaced with neutral ones.
+## Left out on purpose
+Client packs and per-client prompts and tools, vendor integrations, seed data, migrations, and deployment files. A few imports still point at those, so this is a source drop to read and adapt, not a runnable package. Company and client names have been replaced with neutral ones.

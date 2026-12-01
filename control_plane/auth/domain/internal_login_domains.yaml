@@ -1,0 +1,47 @@
+# The vendor's own sign-in domains (not a client's), copied from the old
+# TENANT_CONFIGS in libs/commons/tenant_config.py. ``login`` has the same
+# shape as ``login`` in clients/<name>/config.yaml; ``identity`` names the
+# identity connector each domain signs in with (the old ``auth_broker``).
+login:
+  domains:
+    - domain: Acme.com
+      login_tenant_id: acme_main
+      name: Acme
+      sso_providers:
+        - idp: pingone
+          name: PingOne
+          type: OIDC
+          redirect_url: https://harness-demo-gene.Acme.com
+          display_name: Login with acme Email
+          enabled: true
+      email_password:
+        enabled: false
+        allow_signup: false
+        require_email_verification: true
+        min_password_length: 8
+        require_uppercase: true
+        require_lowercase: true
+        require_digits: true
+        require_symbols: true
+    - domain: amanAcme.onmicrosoft.com
+      login_tenant_id: amanacme
+      name: Aman acme
+      sso_providers:
+        - idp: ""
+          name: ""
+          type: ""
+          redirect_url: ""
+          display_name: Login with acme MS
+          enabled: true
+      email_password:
+        enabled: false
+        allow_signup: false
+        require_email_verification: true
+        min_password_length: 8
+        require_uppercase: true
+        require_lowercase: true
+        require_digits: true
+        require_symbols: true
+identity:
+  Acme.com: cognito
+  amanAcme.onmicrosoft.com: aad

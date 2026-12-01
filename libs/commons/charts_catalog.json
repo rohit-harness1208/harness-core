@@ -1,0 +1,287 @@
+[
+  {
+    "chart_type": "SimpleLineChart",
+    "chart_description": "A basic line chart used to display trends over time or ordered categories. Ideal for showing continuous data changes such as revenue over months or user activity over days. Uses a single data series plotted as a connected line.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "BiaxialLineChart",
+    "chart_description": "A line chart with two Y-axes, enabling comparison of two data series with different scales on the same chart. Useful when tracking metrics with different units (e.g., revenue in dollars and user count) side by side.",
+    "requested_data_format": "{ name: string; [seriesKey: string]: number | string }[]"
+  },
+  {
+    "chart_type": "DashedLineChart",
+    "chart_description": "A line chart that uses dashed or dotted strokes for one or more lines, typically used to differentiate between actual vs projected data, or to distinguish between different data series visually.",
+    "requested_data_format": "{ name: string; [seriesKey: string]: number | string }[]"
+  },
+  {
+    "chart_type": "VerticalLineChart",
+    "chart_description": "A line chart rotated 90 degrees so that the category axis runs vertically. Useful when category labels are long or when a vertical layout better suits the UI context.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "LineChartWithReferenceLine",
+    "chart_description": "A line chart augmented with reference lines that mark important thresholds, averages, or targets. Useful for highlighting goals, limits, or benchmarks directly on the chart.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "LineChartConnectNulls",
+    "chart_description": "A line chart that draws connecting lines across null or missing data points instead of breaking the line. Suitable for time series data with gaps where continuity of the line is preferred.",
+    "requested_data_format": "{ name: string; [key: string]: number | string | null }[]"
+  },
+  {
+    "chart_type": "SynchronizedLineChart",
+    "chart_description": "Multiple line charts displayed together that share synchronized tooltips and brush/zoom interactions. Useful for comparing multiple related datasets across the same time or category axis simultaneously.",
+    "requested_data_format": "{ name: string; [seriesKey: string]: number | string }[]"
+  },
+  {
+    "chart_type": "CustomizedDotLineChart",
+    "chart_description": "A line chart where individual data points are rendered with custom dot shapes or icons instead of default circles. Used to add visual distinction to data points or highlight specific values.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "CustomizedLabelLineChart",
+    "chart_description": "A line chart with custom labels rendered at each data point. Useful when exact values need to be displayed directly on the chart rather than only in tooltips.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "LineChartWithMultiSeries",
+    "chart_description": "A line chart that renders multiple lines from a single dataset, each representing a different data series. Used to compare multiple metrics or categories over the same axis.",
+    "requested_data_format": "{ name: string; [seriesKey: string]: number | string }[]"
+  },
+  {
+    "chart_type": "SimpleAreaChart",
+    "chart_description": "An area chart that fills the region below a line with color, emphasizing the volume or magnitude of a data series over time. Best used for showing cumulative totals or relative changes.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "StackedAreaChart",
+    "chart_description": "An area chart where multiple data series are stacked on top of each other, showing both individual values and cumulative totals. Ideal for part-to-whole relationships over time such as revenue breakdown by product.",
+    "requested_data_format": "{ name: string; [seriesKey: string]: number }[]"
+  },
+  {
+    "chart_type": "PercentAreaChart",
+    "chart_description": "A stacked area chart normalized to 100% at each data point, showing the relative proportion of each series rather than absolute values. Used to highlight how the composition of a total changes over time.",
+    "requested_data_format": "{ name: string; [seriesKey: string]: number }[]"
+  },
+  {
+    "chart_type": "CardinalAreaChart",
+    "chart_description": "An area chart that uses a cardinal spline interpolation to draw smooth curved lines instead of straight segments. Provides a more visually fluid look for continuous data trends.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "AreaChartFillByValue",
+    "chart_description": "An area chart that conditionally fills regions with different colors based on whether values are positive or negative. Useful for financial or delta charts where above/below a baseline carries semantic meaning.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "SynchronizedAreaChart",
+    "chart_description": "Multiple area charts that share synchronized tooltip and hover interactions. Used to compare trends across related datasets while maintaining independent Y-axis scales per chart.",
+    "requested_data_format": "{ name: string; [seriesKey: string]: number | string }[]"
+  },
+  {
+    "chart_type": "SimpleBarChart",
+    "chart_description": "A basic bar chart for comparing discrete categories. Each bar represents one category and its height (or length in horizontal mode) corresponds to the value. Ideal for ranking or comparing a small number of groups.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "StackedBarChart",
+    "chart_description": "A bar chart where multiple data series are stacked within each bar, showing both individual contributions and the total. Commonly used for budget breakdowns, survey results, or category compositions across groups.",
+    "requested_data_format": "{ name: string; [seriesKey: string]: number }[]"
+  },
+  {
+    "chart_type": "GroupedBarChart",
+    "chart_description": "A bar chart (Mix Bar Chart) where multiple bars are grouped side by side for each category, allowing direct comparison between series within each group. Useful when comparing multiple metrics per time period or category.",
+    "requested_data_format": "{ name: string; [seriesKey: string]: number }[]"
+  },
+  {
+    "chart_type": "BiaxialBarChart",
+    "chart_description": "A bar chart with two Y-axes to compare data series with different units or scales. For example, displaying monthly revenue (in thousands) alongside monthly user count on the same chart.",
+    "requested_data_format": "{ name: string; [seriesKey: string]: number | string }[]"
+  },
+  {
+    "chart_type": "PositiveNegativeBarChart",
+    "chart_description": "A bar chart that displays both positive and negative values relative to a zero baseline, using different colors for positive and negative bars. Common in profit/loss, gain/deficit, or sentiment analysis charts.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "BarChartStackedBySign",
+    "chart_description": "A stacked bar chart that separates positive and negative values into distinct stacks above and below the zero line. Useful for financial charts where gains and losses must be visually separated.",
+    "requested_data_format": "{ name: string; [seriesKey: string]: number }[]"
+  },
+  {
+    "chart_type": "BrushBarChart",
+    "chart_description": "A bar chart with an interactive brush component that allows users to select and zoom into a subset of the data along the X-axis. Useful for large datasets where zooming and panning improve readability.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "CustomShapeBarChart",
+    "chart_description": "A bar chart where each bar is replaced by a custom SVG shape or React component. Allows for creative visualizations where bar aesthetics need to match a specific brand or design language.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "BarChartWithBackground",
+    "chart_description": "A bar chart that renders a background bar behind each data bar to indicate the maximum possible value or total capacity. Useful for showing progress toward a goal or comparing actuals against targets.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "BarChartWithMultiXAxis",
+    "chart_description": "A bar chart that uses multiple X-axes to display categorically grouped data with different axis labels at multiple levels. Suitable for hierarchical categories such as months grouped by quarters.",
+    "requested_data_format": "{ name: string; [seriesKey: string]: number | string }[]"
+  },
+  {
+    "chart_type": "PopulationPyramid",
+    "chart_description": "A special bar chart with two opposing horizontal bars sharing a central Y-axis, classically used to show age-gender population distributions. Useful for any comparison of two opposing datasets per category.",
+    "requested_data_format": "{ name: string; male: number; female: number }[]"
+  },
+  {
+    "chart_type": "WaterfallChart",
+    "chart_description": "A bar chart variant that shows how an initial value is incrementally increased or decreased by intermediate values to reach a final total. Commonly used in financial P&L statements or cumulative contribution analysis.",
+    "requested_data_format": "{ name: string; [key: string]: number | string | boolean }[]"
+  },
+  {
+    "chart_type": "LineBarAreaComposedChart",
+    "chart_description": "A composed chart that combines Line, Bar, and Area series within a single chart container. Useful when different metrics require different visual encodings but share the same X-axis, such as volume bars with a price line overlay.",
+    "requested_data_format": "{ name: string; [seriesKey: string]: number | string }[]"
+  },
+  {
+    "chart_type": "SameDataComposedChart",
+    "chart_description": "A composed chart where multiple chart types (e.g., Bar and Line) are rendered using the same dataset. Highlights different visual perspectives of the same data — for example showing both raw counts as bars and a trend line.",
+    "requested_data_format": "{ name: string; [seriesKey: string]: number | string }[]"
+  },
+  {
+    "chart_type": "VerticalComposedChart",
+    "chart_description": "A composed chart with a horizontal layout (vertical bars) combining multiple chart types. Used when category labels are long or when a vertical category axis improves readability.",
+    "requested_data_format": "{ name: string; [seriesKey: string]: number | string }[]"
+  },
+  {
+    "chart_type": "ComposedChartWithAxisLabels",
+    "chart_description": "A composed multi-type chart with explicit axis labels for both X and Y axes. Improves interpretability when axis units or metric names need to be clearly communicated to the reader.",
+    "requested_data_format": "{ name: string; [seriesKey: string]: number | string }[]"
+  },
+  {
+    "chart_type": "ScatterAndLineOfBestFit",
+    "chart_description": "A composed chart combining a scatter plot with a computed regression or best-fit line overlay. Used in statistical analysis to visualize the relationship or correlation between two variables.",
+    "requested_data_format": "{ x: number; y: number; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "BandedChart",
+    "chart_description": "A composed chart that adds reference areas (colored bands) between defined Y-axis values to indicate zones such as normal, warning, and critical ranges. Useful in monitoring dashboards.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "SimpleScatterChart",
+    "chart_description": "A basic scatter chart that plots individual data points on an X-Y plane. Used to reveal correlations, distributions, or clustering patterns between two continuous variables.",
+    "requested_data_format": "{ x: number; y: number; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "ThreeDimScatterChart",
+    "chart_description": "A scatter chart with a third numeric dimension encoded as dot size (bubble effect), effectively creating a 3-variable visualization. Useful for showing relationships between three continuous metrics simultaneously.",
+    "requested_data_format": "{ x: number; y: number; z: number; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "BubbleChart",
+    "chart_description": "A scatter chart variant where the size of each bubble encodes a third data dimension (z-value). Commonly used to compare entities across three quantitative dimensions such as market size, growth rate, and profitability.",
+    "requested_data_format": "{ x: number; y: number; z: number; name?: string; [key: string]: number | string | undefined }[]"
+  },
+  {
+    "chart_type": "JointLineScatterChart",
+    "chart_description": "A combined scatter chart with a line connecting data points in sequence, illustrating both individual point positions and their ordered relationship. Useful for trajectory or path-based data.",
+    "requested_data_format": "{ x: number; y: number; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "MultipleYAxesScatterChart",
+    "chart_description": "A scatter chart with multiple Y-axes, enabling comparison of different datasets with different value scales on the same X-axis. Useful for correlating two scatter series measured in different units.",
+    "requested_data_format": "{ x: number; y: number; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "ScatterChartWithCells",
+    "chart_description": "A scatter chart where individual data points are styled with custom colors or shapes per cell/segment using the Cell component. Used to add categorical color encoding to scatter plots.",
+    "requested_data_format": "{ x: number; y: number; fill?: string; [key: string]: number | string | undefined }[]"
+  },
+  {
+    "chart_type": "SimplePieChart",
+    "chart_description": "A circular chart divided into slices representing proportional parts of a whole. Best used when comparing a small number of categories as parts of 100%, such as market share or budget allocation.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "TwoLevelPieChart",
+    "chart_description": "A pie chart with two concentric rings, typically showing a primary category breakdown in the outer ring and a subcategory breakdown in the inner ring. Useful for hierarchical part-to-whole data.",
+    "requested_data_format": "{ name: string; [key: string]: number | string; children?: { name: string; [key: string]: number | string }[] }[]"
+  },
+  {
+    "chart_type": "DonutChart",
+    "chart_description": "A pie chart with a hollow center (inner radius set > 0), creating a donut shape. The center space can be used for a label or summary metric. Preferred aesthetically over standard pie charts in dashboards.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "StraightAnglePieChart",
+    "chart_description": "A pie chart rendered as a semicircle (180 degrees) rather than a full circle. Used as a gauge-style display or when vertical space is limited and a half-circle layout fits better.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "CustomActiveShapePieChart",
+    "chart_description": "A pie chart where the hovered or active slice expands and is rendered with a custom shape or additional labels. Provides an engaging interactive experience for exploring individual slice details.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "PieChartWithCustomizedLabel",
+    "chart_description": "A pie chart that renders custom labels on or around each slice with configurable content such as name, value, or percentage. Useful when chart slices must be self-describing without requiring a legend.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "PieChartWithNeedle",
+    "chart_description": "A semicircular gauge chart with a needle pointer indicating the current value within defined ranges. Used as a speedometer or KPI gauge for showing a single metric against a scale.",
+    "requested_data_format": "{ name: string; fill?: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "PieChartWithGradient",
+    "chart_description": "A pie chart where each slice is filled with a gradient color defined via SVG linearGradient or radialGradient. Used to create visually polished, modern-looking charts in product dashboards.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "PieChartWithGapAndRoundedCorners",
+    "chart_description": "A pie chart with customized padding angles between slices and rounded corner radii on each slice. Provides a refined, card-style aesthetic suitable for modern UI dashboards.",
+    "requested_data_format": "{ name: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "SimpleRadarChart",
+    "chart_description": "A spider/web chart that plots multiple quantitative variables on axes radiating from a central point, filling the enclosed polygon. Used to compare entities across multiple dimensions such as skill assessments or product feature ratings.",
+    "requested_data_format": "{ subject: string; [seriesKey: string]: number | string }[]"
+  },
+  {
+    "chart_type": "SpecifiedDomainRadarChart",
+    "chart_description": "A radar chart with explicitly defined axis domains per dimension, ensuring all axes are scaled to meaningful ranges regardless of data extremes. Useful when dimensions have different natural scales.",
+    "requested_data_format": "{ subject: string; [seriesKey: string]: number | string; fullMark?: number }[]"
+  },
+  {
+    "chart_type": "SimpleRadialBarChart",
+    "chart_description": "A chart where bars radiate outward from the center in a circular layout, with each bar representing a category. Visually distinctive alternative to regular bar charts for categorical comparison, often used in dashboards.",
+    "requested_data_format": "{ name: string; fill?: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "RadialBarChartWithLegend",
+    "chart_description": "A radial bar chart with an interactive legend where clicking on legend items focuses or filters the displayed bars. Useful for dashboards with multiple categories that need user-controlled emphasis.",
+    "requested_data_format": "{ name: string; fill?: string; [key: string]: number | string }[]"
+  },
+  {
+    "chart_type": "SimpleTreemap",
+    "chart_description": "A space-filling hierarchical chart where nested rectangles represent proportional values. Each rectangle's size encodes a quantitative measure. Used for showing part-to-whole relationships in hierarchical data such as file sizes or budget categories.",
+    "requested_data_format": "{ name: string; size: number; children?: { name: string; size: number }[] }[]"
+  },
+  {
+    "chart_type": "CustomContentTreemap",
+    "chart_description": "A treemap chart where each tile is rendered with custom content — labels, icons, or additional metadata — instead of the default text. Used for rich, interactive treemap dashboards where visual density requires controlled presentation.",
+    "requested_data_format": "{ name: string; size: number; [key: string]: number | string | undefined }[]"
+  },
+  {
+    "chart_type": "NestedTreemap",
+    "chart_description": "A treemap that visualizes deeply hierarchical data with multiple levels of nesting, showing parent-child relationships through nested rectangles with distinct color groupings per level.",
+    "requested_data_format": "{ name: string; children?: { name: string; size?: number; children?: { name: string; size: number }[] }[] }[]"
+  },
+  {
+    "chart_type": "FunnelChart",
+    "chart_description": "A chart that displays data through progressively narrowing stages, representing drop-off or conversion through a process. Classic use cases include sales pipeline stages, onboarding flows, and conversion funnels.",
+    "requested_data_format": "{ name: string; fill?: string; [key: string]: number | string }[]"
+  }
+]

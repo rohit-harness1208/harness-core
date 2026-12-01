@@ -1,0 +1,104 @@
+{
+  "schedules": [
+    {
+      "schedule_id": "inactive-2d-hourly",
+      "trigger_type": "inactive_for_days",
+      "enabled": true,
+      "timezone": "America/Los_Angeles",
+      "cron": {
+        "minute": "0",
+        "hour": "9",
+        "day": "*",
+        "month": "*",
+        "day_of_week": "wed,thu,fri"
+      },
+      "notification": {
+        "event_id": "usage.inactive_2d",
+        "methods": ["push", "in_app"],
+        "references": {
+          "trigger_name": "2-day inactivity"
+        }
+      },
+      "params": {
+        "inactive_days": 2,
+        "persona": "tam",
+        "require_prior_activity": true
+      },
+      "preference_key": "usage.inactive_2d"
+    },
+    {
+      "schedule_id": "monday-precall-reminder",
+      "trigger_type": "weekly_persona_reminder",
+      "enabled": true,
+      "timezone": "America/Los_Angeles",
+      "cron": {
+        "minute": "0",
+        "hour": "9",
+        "day": "*",
+        "month": "*",
+        "day_of_week": "mon"
+      },
+      "notification": {
+        "event_id": "reminder.monday_precall",
+        "methods": ["push", "in_app"],
+        "references": {
+          "trigger_name": "Monday pre-call reminder"
+        }
+      },
+      "params": {
+        "persona": "tam",
+        "cadence": "iso_week"
+      },
+      "preference_key": "reminder.monday_precall"
+    },
+    {
+      "schedule_id": "friday-postcall-reminder",
+      "trigger_type": "weekly_persona_reminder",
+      "enabled": true,
+      "timezone": "America/Los_Angeles",
+      "cron": {
+        "minute": "0",
+        "hour": "13",
+        "day": "*",
+        "month": "*",
+        "day_of_week": "fri"
+      },
+      "notification": {
+        "event_id": "reminder.friday_postcall",
+        "methods": ["push", "in_app"],
+        "references": {
+          "trigger_name": "Friday post-call reminder"
+        }
+      },
+      "params": {
+        "persona": "tam",
+        "cadence": "iso_week"
+      },
+      "preference_key": "reminder.friday_postcall"
+    },
+    {
+      "_comment": "NOTE: Testing-only schedule — meant to be removed after dev validation.",
+      "schedule_id": "dev-test-every-3-min",
+      "trigger_type": "dev_test",
+      "enabled": false,
+      "timezone": "America/Los_Angeles",
+      "cron": {
+        "minute": "*/3",
+        "hour": "*",
+        "day": "*",
+        "month": "*",
+        "day_of_week": "*"
+      },
+      "notification": {
+        "event_id": "usage.inactive_2d",
+        "methods": ["push", "in_app"],
+        "references": {
+          "trigger_name": "dev-test-every-3-min"
+        }
+      },
+      "params": {},
+      "preference_key": "usage.inactive_2d",
+      "tenant_name": "gene"
+    }
+  ]
+}

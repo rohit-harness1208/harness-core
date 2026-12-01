@@ -1,0 +1,8 @@
+# config/ is the one place that reads environment variables.
+extend = "../ruff.toml"
+
+[lint.flake8-tidy-imports.banned-api]
+"openai".msg = "Call LLMs through control_plane.connectors.llm."
+"anthropic".msg = "Call LLMs through control_plane.connectors.llm."
+"langchain_openai".msg = "Call LLMs through control_plane.connectors.llm."
+"langfuse.openai".msg = "Call LLMs through control_plane.connectors.llm."
